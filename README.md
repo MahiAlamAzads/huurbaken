@@ -1,8 +1,6 @@
 # Huurbaken — Direct Buyer of Rented Properties in Germany
 
-A complete bilingual (**Dutch & English**) web application and lead-capture backend for **Huurbaken Immobilien GmbH**, a fictional German company that purchases rented homes, apartments, and multi-family buildings directly from their owners.
-
-> **Disclaimer**: All company details, case studies, team profiles, metrics, and sample reference numbers (`HB-2026-1042`, `HB-2026-1089`) are fictional test data created for demonstration purposes.
+A complete bilingual (**Dutch & English**) web application, AI property advisor, acquisition admin portal, and NestJS backend for **Huurbaken Immobilien GmbH**, a fictional German company that purchases rented homes, apartments, and multi-family buildings directly from their owners.
 
 ---
 
@@ -38,16 +36,18 @@ All vector brand assets are located in [`/brand`](./brand) (with full guidelines
 | :--- | :--- | :--- |
 | Primary Brand | Deep Pine | `#132A24` |
 | Primary Hover | Deep Forest | `#1D3E35` |
+| Tonal Primary Container | Soft Pine Tint | `#E4EEE9` |
 | Brand Accent | Architectural Brass | `#B8864B` |
 | Accent (On Dark) | Warm Ochre Brass | `#C99A5E` |
 | Accent Tint | Sand Mist | `#F3ECE1` |
-| Page Canvas | Warm Limestone | `#FAF8F4` |
-| Surface / Card | Crisp Paper | `#FFFFFF` |
-| Secondary Surface | Architectural Mist | `#F1EFE9` |
+| Page Canvas (M3 Surface) | Warm Porcelain | `#FAF9F6` |
+| Surface Container Low | Warm Limestone | `#F4F2EC` |
+| Surface Container | Architectural Mist | `#ECEAE2` |
+| Elevated Card Surface | Crisp Paper | `#FFFFFF` |
 | Primary Text | Charcoal Ink | `#18201E` |
-| Muted Text | Slate Stone | `#53605C` |
-| Border | Hairline Travertine | `#E2DDD4` |
-| Input Border | Accessible Stone | `#7A766E` |
+| Muted Text | Slate Stone | `#4F5D59` |
+| Border | Hairline Travertine | `#DFDBD1` |
+| Input Border | Accessible Stone | `#76736B` |
 | Success | Botanical Green | `#1E6B4B` |
 | Destructive | Terracotta Crimson | `#B42318` |
 
@@ -79,7 +79,7 @@ Base prefix: `/api/v1`
 
 - `GET /api/v1/health` — Service health check
 - `POST /api/v1/inquiries` — Validates and records a property owner inquiry, assigns a regional German acquisition desk, and returns a unique reference code (`HB-2026-XXXX`)
-- `GET /api/v1/inquiries/:referenceCode` — Retrieves public review status for a reference code (pre-seeded test codes: `HB-2026-1042`, `HB-2026-1089`)
+- `GET /api/v1/inquiries/:referenceCode` — Retrieves public review status for an inquiry reference code
 - `GET /api/v1/inquiries/stats` — Non-PII summary statistics
 - `POST /api/v1/agent/chat` — Gemini AI (`gemini-4-hydrogen`) + LangChain tool-calling agent (`search_houses`, `get_house_details`, `estimate_property_offer`, `create_owner_inquiry`, `check_inquiry_status`)
 - `GET /api/v1/agent/properties` — Filterable catalog of German rented homes & buildings (test data)
