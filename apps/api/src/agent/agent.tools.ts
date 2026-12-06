@@ -192,7 +192,13 @@ export function createHuurbakenTools(
       artifacts.toolsUsed.push('search_houses');
       const matches = filterCatalogProperties(input);
       const topMatches = matches.slice(0, 6);
-      artifacts.properties = topMatches;
+      const existingIds = new Set(artifacts.properties.map((p) => p.id));
+      for (const prop of topMatches) {
+        if (!existingIds.has(prop.id) && artifacts.properties.length < 6) {
+          artifacts.properties.push(prop);
+          existingIds.add(prop.id);
+        }
+      }
 
       return JSON.stringify({
         totalFound: matches.length,
@@ -245,7 +251,9 @@ export function createHuurbakenTools(
       if (!found) {
         return JSON.stringify({ error: `Property ${propertyId} not found.` });
       }
-      artifacts.properties = [found];
+      if (!artifacts.properties.some((p) => p.id === found.id)) {
+        artifacts.properties.push(found);
+      }
       return JSON.stringify({
         ...found,
         title: found.title[locale],
