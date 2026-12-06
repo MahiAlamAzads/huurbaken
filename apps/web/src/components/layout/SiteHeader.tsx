@@ -30,6 +30,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
     { href: `/${locale}`, label: dict.nav.home, exact: true },
     { href: `/${locale}/what-we-buy`, label: dict.nav.whatWeBuy },
     { href: `/${locale}/process`, label: dict.nav.process },
+    { href: `/${locale}/assistant`, label: dict.nav.assistant },
     { href: `/${locale}/about`, label: dict.nav.about },
     { href: `/${locale}/contact`, label: dict.nav.contact },
   ];

@@ -39,6 +39,11 @@ export const nlDictionary: Dictionary = {
         description:
           'Officiële SVG-logo’s, kleurenpalet en typografie van Huurbaken Immobilien GmbH.',
       },
+      assistant: {
+        title: 'AI Zoekhulp & Woningadviseur (Gemini + LangChain) | Huurbaken',
+        description:
+          'Chat met de Huurbaken AI-adviseur om verhuurde woningen in Duitsland te vinden, rendementen te vergelijken of direct een vrijblijvende prijsindicatie op te vragen.',
+      },
     },
   },
   a11y: {
@@ -55,6 +60,7 @@ export const nlDictionary: Dictionary = {
     process: 'Werkwijze',
     about: 'Over ons',
     contact: 'Contact',
+    assistant: 'AI Zoekhulp',
     cta: 'Vrijblijvend bod',
     phoneLabel: '+49 211 000 4820',
   },
@@ -573,6 +579,57 @@ export const nlDictionary: Dictionary = {
     colorsTitle: 'Kleurenpalet',
     typographyTitle: 'Typografie (Google Sans)',
     downloadSvg: 'Download SVG',
+  },
+  assistant: {
+    eyebrow: 'Gemini AI · LangChain · Tool Calling',
+    heading: 'Vind Duitse verhuurde woningen of bereken uw bod via chat',
+    subheading:
+      'Stel uw vraag in gewoon Nederlands of Engels. Onze AI-adviseur gebruikt live LangChain-tools om verhuurde panden te zoeken, biedingen te schatten en aanvragen direct vast te leggen.',
+    badge: 'Gemini + LangChain Agent',
+    welcome:
+      'Welkom bij de Huurbaken AI Woningadviseur. Ik help u graag met het vinden van verhuurde woningen en meergezinswoningen in Duitsland, een eerste waardeschatting voor uw eigen pand of het opvragen van een aanvraagstatus. Waarmee kan ik u helpen?',
+    inputLabel: 'Uw vraag aan de AI-woningadviseur',
+    inputPlaceholder:
+      'Bijv. “Zoek verhuurde huizen in Düsseldorf onder €1M” of “Schat de waarde van 8 eenheden in Keulen”...',
+    sendButton: 'Verstuur',
+    thinking: 'Tools raadplegen...',
+    starterLabel: 'Probeer een voorbeeldvraag',
+    starterPrompts: [
+      'Zoek verhuurde woningen in Düsseldorf onder €1M',
+      'Toon meergezinswoningen met minimaal 5% rendement',
+      'Schat de waarde van mijn pand met 8 eenheden in Keulen',
+      'Bekijk de status van aanvraag HB-2026-1042',
+    ],
+    toolsLabel: 'Gebruikte tools',
+    unitsLabel: 'eenheden',
+    yieldLabel: 'Bruto rendement',
+    rentPerYearLabel: 'Jaarhuur',
+    energyLabel: 'Energie',
+    inquirePropertyCta: 'Contact over dit type pand',
+    valuationTitle: 'Indicatieve richtwaarde (niet-bindend)',
+    valuationMultiplier: 'Marktfactor (jaarhuur)',
+    valuationCta: 'Definitief bod binnen 48u aanvragen',
+    widgetOpenLabel: 'Open AI Zoekhulp',
+    widgetCloseLabel: 'Sluit AI Zoekhulp',
+    widgetTitle: 'Huurbaken AI Adviseur',
+    widgetSubtitle: 'Zoek woningen · Schat uw bod · NL & EN',
+    fullPageLink: 'Volledig scherm openen',
+    errorFallback:
+      'Er ging tijdelijk iets mis bij het bereiken van de AI-adviseur. Probeer het opnieuw.',
+    capabilities: [
+      {
+        title: 'Slim woningen zoeken (search_houses)',
+        description: 'Filter Duitse verhuurde woningen en complexen op stad, regio, budget, eenheden of bruto rendement.',
+      },
+      {
+        title: 'Directe waardeschatting (estimate_property_offer)',
+        description: 'Bereken direct een vrijblijvende Duitse marktfactor en prijsindicatie op basis van huurinkomsten.',
+      },
+      {
+        title: 'Aanvragen & status (create_owner_inquiry)',
+        description: 'Meld uw pand rechtstreeks via chat aan bij onze aankoopdesk of controleer een referentienummer.',
+      },
+    ],
   },
   footer: {
     tagline:

@@ -18,7 +18,7 @@ A complete bilingual (**Dutch & English**) web application and lead-capture back
 
 - **Frontend (`apps/web`)**: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, **shadcn/ui** (`@base-ui/react`), Lucide icons
 - **Typography**: **Google Sans**, **Google Sans Text**, and **Google Sans Code** via Google Fonts
-- **Backend (`apps/api`)**: **NestJS 11**, Express 5, `class-validator` / `class-transformer` strict DTO validation, anti-spam honeypot protection, regional German advisor routing, and live inquiry reference tracking
+- **Backend (`apps/api`)**: **NestJS 11**, Express 5, `class-validator` / `class-transformer` strict DTO validation, anti-spam honeypot protection, regional German advisor routing, live inquiry reference tracking, and a **Gemini AI (`gemini-4-hydrogen`) + LangChain (`@langchain/google-genai`, `@langchain/core/tools`) tool-calling property agent**
 - **Hosting**: Vercel (HTTPS for both Next.js frontend and NestJS serverless API)
 
 ---
@@ -65,6 +65,7 @@ Every page is available in both Dutch (`/nl/...`) and English (`/en/...`) with a
 - `/nl` & `/en` — Home page (hero, metrics, 2-step property offer form, acquisition categories, 4-step process, direct-vs-broker comparison table, German regional coverage, illustrative stories, FAQ)
 - `/nl/what-we-buy` & `/en/what-we-buy` — Acquisition profile & criteria table
 - `/nl/process` & `/en/process` — Step-by-step sale timeline, German tenant protection (§ 566 BGB), document checklist
+- `/nl/assistant` & `/en/assistant` — **AI House Finder & Property Advisor** (Gemini AI + LangChain tool calling, plus floating widget on all pages)
 - `/nl/about` & `/en/about` — Company story, Düsseldorf headquarters, leadership desk profiles
 - `/nl/contact` & `/en/contact` — Full property valuation form + live NestJS inquiry status lookup
 - `/nl/brand` & `/en/brand` — Visual brand identity, color codes, Google Sans specimen, and downloadable SVGs
@@ -79,6 +80,11 @@ Base prefix: `/api/v1`
 - `POST /api/v1/inquiries` — Validates and records a property owner inquiry, assigns a regional German acquisition desk, and returns a unique reference code (`HB-2026-XXXX`)
 - `GET /api/v1/inquiries/:referenceCode` — Retrieves public review status for a reference code (pre-seeded test codes: `HB-2026-1042`, `HB-2026-1089`)
 - `GET /api/v1/inquiries/stats` — Non-PII summary statistics
+- `POST /api/v1/agent/chat` — Gemini AI (`gemini-4-hydrogen`) + LangChain tool-calling agent (`search_houses`, `get_house_details`, `estimate_property_offer`, `create_owner_inquiry`, `check_inquiry_status`)
+- `GET /api/v1/agent/properties` — Filterable catalog of German rented homes & buildings (test data)
+- `GET /api/v1/agent/status` — AI agent engine, model, and bound tools status
+
+> **Enabling Live Gemini Reasoning**: Set `GEMINI_API_KEY` (and optionally `GEMINI_MODEL=gemini-4-hydrogen`) in `apps/api/.env` or Vercel Environment Variables on `huurbaken-api`. When no key is configured, the API automatically executes the same LangChain tools via a transparent local fallback router so the house-finder demo works out-of-the-box.
 
 ---
 

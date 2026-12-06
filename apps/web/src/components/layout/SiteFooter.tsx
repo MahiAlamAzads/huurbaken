@@ -71,6 +71,11 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
                 </Link>
               </li>
               <li>
+                <Link href={`/${locale}/assistant`} className="transition-colors hover:text-white">
+                  {dict.nav.assistant}
+                </Link>
+              </li>
+              <li>
                 <Link
                   href={`/${locale}/contact#valuation-form`}
                   className="transition-colors hover:text-white"

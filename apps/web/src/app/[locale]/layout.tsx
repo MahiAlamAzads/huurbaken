@@ -5,6 +5,7 @@ import { getDictionary } from '@/i18n/get-dictionary';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { LocaleHtmlSync } from '@/components/layout/LocaleHtmlSync';
+import { FloatingAssistantWidget } from '@/components/chat/FloatingAssistantWidget';
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -53,6 +54,7 @@ export default async function LocaleLayout({
         {children}
       </main>
       <SiteFooter locale={typedLocale} dict={dict} />
+      <FloatingAssistantWidget locale={typedLocale} dict={dict.assistant} />
     </>
   );
 }

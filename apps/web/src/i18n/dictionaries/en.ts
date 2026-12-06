@@ -39,6 +39,11 @@ export const enDictionary: Dictionary = {
         description:
           'Official SVG logos, favicon, architectural color palette, and Google Sans typography for Huurbaken Immobilien GmbH.',
       },
+      assistant: {
+        title: 'AI House Finder & Advisor (Gemini + LangChain) | Huurbaken',
+        description:
+          'Chat with the Huurbaken AI Property Advisor powered by Gemini AI, LangChain, and tool calling to find German rented houses, estimate offers, and track inquiries.',
+      },
     },
   },
   a11y: {
@@ -55,6 +60,7 @@ export const enDictionary: Dictionary = {
     process: 'How It Works',
     about: 'About',
     contact: 'Contact',
+    assistant: 'AI House Finder',
     cta: 'Request Offer',
     phoneLabel: '+49 211 000 4820',
   },
@@ -573,6 +579,57 @@ export const enDictionary: Dictionary = {
     colorsTitle: 'Color Palette',
     typographyTitle: 'Typography (Google Sans)',
     downloadSvg: 'Download SVG',
+  },
+  assistant: {
+    eyebrow: 'Gemini AI · LangChain · Tool Calling',
+    heading: 'Find German rented houses or estimate your offer by chatting',
+    subheading:
+      'Ask naturally in English or Dutch. Our AI property agent uses live LangChain tools to search German rented homes, calculate indicative offers, and connect you with our acquisition desk.',
+    badge: 'Gemini + LangChain Agent',
+    welcome:
+      'Welcome to the Huurbaken AI Property Advisor. I can help you find rented homes and multi-family buildings across Germany by city, budget, or yield — estimate an indicative offer for your own property — or check an inquiry status. What are you looking for?',
+    inputLabel: 'Ask the AI property advisor',
+    inputPlaceholder:
+      'e.g. “Find rented houses in Düsseldorf under €1M” or “Estimate an offer for 8 units in Cologne”...',
+    sendButton: 'Send',
+    thinking: 'Running tools...',
+    starterLabel: 'Try asking',
+    starterPrompts: [
+      'Find rented houses in Düsseldorf under €1M',
+      'Show multi-family buildings with 5%+ yield',
+      'Estimate an offer for my 8-unit building in Cologne',
+      'Check status of inquiry HB-2026-1042',
+    ],
+    toolsLabel: 'Tools called',
+    unitsLabel: 'units',
+    yieldLabel: 'Gross yield',
+    rentPerYearLabel: 'Annual rent',
+    energyLabel: 'Energy',
+    inquirePropertyCta: 'Inquire about this asset type',
+    valuationTitle: 'Indicative Offer Range (Non-Binding)',
+    valuationMultiplier: 'Market multiplier (annual rent)',
+    valuationCta: 'Request a 48h binding review',
+    widgetOpenLabel: 'Open AI House Finder',
+    widgetCloseLabel: 'Close AI House Finder',
+    widgetTitle: 'Huurbaken AI Advisor',
+    widgetSubtitle: 'Find houses · Estimate offers · EN & NL',
+    fullPageLink: 'Open full page',
+    errorFallback:
+      'Could not reach the AI advisor right now. Please try again in a moment.',
+    capabilities: [
+      {
+        title: 'Smart house search (search_houses)',
+        description: 'Filter German rented houses, apartments, and blocks by city, region, budget, units, or yield.',
+      },
+      {
+        title: 'Instant offer estimate (estimate_property_offer)',
+        description: 'Estimate a non-binding German rent multiplier and direct-purchase price range in seconds.',
+      },
+      {
+        title: 'Direct inquiry & tracking (create_owner_inquiry)',
+        description: 'Submit owner details directly from chat or check any HB-2026-XXXX reference status live.',
+      },
+    ],
   },
   footer: {
     tagline:

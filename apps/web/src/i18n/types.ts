@@ -12,6 +12,7 @@ export interface Dictionary {
       about: { title: string; description: string };
       contact: { title: string; description: string };
       brand: { title: string; description: string };
+      assistant: { title: string; description: string };
     };
   };
   a11y: {
@@ -28,6 +29,7 @@ export interface Dictionary {
     process: string;
     about: string;
     contact: string;
+    assistant: string;
     cta: string;
     phoneLabel: string;
   };
@@ -219,6 +221,35 @@ export interface Dictionary {
     colorsTitle: string;
     typographyTitle: string;
     downloadSvg: string;
+  };
+  assistant: {
+    eyebrow: string;
+    heading: string;
+    subheading: string;
+    badge: string;
+    welcome: string;
+    inputLabel: string;
+    inputPlaceholder: string;
+    sendButton: string;
+    thinking: string;
+    starterLabel: string;
+    starterPrompts: string[];
+    toolsLabel: string;
+    unitsLabel: string;
+    yieldLabel: string;
+    rentPerYearLabel: string;
+    energyLabel: string;
+    inquirePropertyCta: string;
+    valuationTitle: string;
+    valuationMultiplier: string;
+    valuationCta: string;
+    widgetOpenLabel: string;
+    widgetCloseLabel: string;
+    widgetTitle: string;
+    widgetSubtitle: string;
+    fullPageLink: string;
+    errorFallback: string;
+    capabilities: Array<{ title: string; description: string }>;
   };
   footer: {
     tagline: string;

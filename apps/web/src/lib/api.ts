@@ -55,6 +55,67 @@ export interface InquiryStatusResponse {
   estimatedResponseHours: number;
 }
 
+export interface AgentPropertyCard {
+  id: string;
+  title: string;
+  city: string;
+  district: string;
+  state: string;
+  propertyType: string;
+  units: number;
+  livingAreaSqm: number;
+  priceEur: number;
+  annualNetRentEur: number;
+  grossYieldPercent: number;
+  yearBuilt: number;
+  energyClass: string;
+  occupancy: string;
+  image: string;
+  highlights: string[];
+}
+
+export interface AgentValuationEstimate {
+  city: string;
+  propertyType: string;
+  units: number;
+  annualNetRentEur: number;
+  condition: string;
+  multiplierLow: number;
+  multiplierHigh: number;
+  estimatedOfferLowEur: number;
+  estimatedOfferHighEur: number;
+  advisorDesk: string;
+}
+
+export interface AgentChatResponse {
+  reply: string;
+  engine: 'gemini-langchain' | 'langchain-tools-fallback';
+  model: string;
+  geminiConfigured: boolean;
+  toolsUsed: string[];
+  properties: AgentPropertyCard[];
+  valuation?: AgentValuationEstimate;
+  createdInquiry?: {
+    referenceCode: string;
+    advisorDesk: string;
+    status: string;
+    message: string;
+  };
+  inquiryStatus?: {
+    referenceCode: string;
+    status: string;
+    city: string;
+    unitsCount: string;
+    advisorDesk: string;
+    submittedAt: string;
+  };
+}
+
+export interface AgentChatHistoryItem {
+  role: 'user' | 'assistant';
+  content: string;
+}
+
 const API_BASE =
   (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000').replace(/\/+$/, '');
 
@@ -96,6 +157,31 @@ export async function lookupInquiryStatus(
   if (!response.ok) {
     const errorBody = await response.json().catch(() => null);
     throw new Error(errorBody?.message || `Not found (${response.status})`);
+  }
+
+  return response.json();
+}
+
+export async function sendAgentChatMessage(payload: {
+  locale: 'nl' | 'en';
+  message: string;
+  history: AgentChatHistoryItem[];
+}): Promise<AgentChatResponse> {
+  const response = await fetch(`${API_BASE}/api/v1/agent/chat`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify(payload),
+  });
+
+  if (!response.ok) {
+    const errorBody = await response.json().catch(() => null);
+    const detail = Array.isArray(errorBody?.message)
+      ? errorBody.message.join(', ')
+      : errorBody?.message || `Agent request failed (${response.status})`;
+    throw new Error(detail);
   }
 
   return response.json();
