@@ -50,10 +50,13 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border/80 bg-[#FAF8F4]/95 backdrop-blur-md">
+    <header
+      data-m3-header
+      className="m3-top-bar sticky top-0 z-40 w-full backdrop-blur-md"
+    >
       <a
         href="#main-content"
-        className="visually-hidden fixed top-3 left-3 z-50 rounded-md bg-[#132A24] px-4 py-2.5 text-sm font-medium text-[#FAF8F4] shadow-lg"
+        className="visually-hidden fixed top-3 left-3 z-50 rounded-full bg-[#132A24] px-4 py-2.5 text-sm font-medium text-[#FAF9F6] shadow-lg"
       >
         {dict.a11y.skipToContent}
       </a>
@@ -62,13 +65,13 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
         <Link
           href={`/${locale}`}
           aria-label="Huurbaken — Home"
-          className="flex items-center rounded-md py-1"
+          className="flex items-center rounded-full py-1 pr-2 transition-opacity hover:opacity-90"
         >
           <HuurbakenLogo variant="light" />
         </Link>
 
-        {/* Desktop navigation */}
-        <nav aria-label={dict.a11y.primaryNav} className="hidden items-center gap-1 lg:flex">
+        {/* Material 3 Pill Navigation Bar */}
+        <nav aria-label={dict.a11y.primaryNav} className="hidden items-center lg:flex">
           <ul className="flex items-center gap-1">
             {navItems.map((item) => {
               const active = isActive(item.href, item.exact);
@@ -78,10 +81,10 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
                     className={cn(
-                      'inline-flex h-10 items-center rounded-md px-3.5 text-sm font-medium transition-colors',
+                      'inline-flex h-10 items-center rounded-full px-4 text-sm font-medium transition-colors duration-200',
                       active
-                        ? 'bg-[#F3ECE1] text-[#132A24]'
-                        : 'text-[#53605C] hover:bg-[#F1EFE9] hover:text-[#132A24]',
+                        ? 'bg-[#E4EEE9] text-[#132A24]'
+                        : 'text-[#4F5D59] hover:bg-[#ECEAE2]/80 hover:text-[#132A24]',
                     )}
                   >
                     {item.label}
@@ -92,11 +95,11 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
           </ul>
         </nav>
 
-        {/* Right utilities: Phone + Language Switcher + Primary CTA */}
+        {/* Right utilities: Phone + Material 3 Segmented Locale Pill + Filled Pill CTA */}
         <div className="hidden items-center gap-3 lg:flex">
           <a
             href="tel:+492110004820"
-            className="hidden items-center gap-1.5 text-sm font-medium text-[#53605C] transition-colors hover:text-[#132A24] xl:inline-flex tabular-nums"
+            className="hidden items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-[#4F5D59] transition-colors hover:bg-[#ECEAE2]/70 hover:text-[#132A24] xl:inline-flex tabular-nums"
           >
             <Phone className="size-3.5 text-[#B8864B]" aria-hidden="true" />
             <span>{dict.nav.phoneLabel}</span>
@@ -105,7 +108,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
           <div
             role="group"
             aria-label={dict.a11y.languageSwitcher}
-            className="inline-flex items-center rounded-lg border border-border bg-white p-0.5 shadow-xs"
+            className="inline-flex items-center rounded-full bg-[#ECEAE2] p-0.5"
           >
             <Link
               href={getSwitchedPath('nl')}
@@ -113,10 +116,10 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
               lang="nl"
               aria-current={locale === 'nl' ? 'true' : undefined}
               className={cn(
-                'inline-flex h-8 min-w-10 items-center justify-center rounded-md px-2.5 text-xs font-semibold tracking-wide transition-colors',
+                'inline-flex h-8 min-w-10 items-center justify-center rounded-full px-3 text-xs font-semibold tracking-wide transition-colors duration-200',
                 locale === 'nl'
-                  ? 'bg-[#132A24] text-[#FAF8F4]'
-                  : 'text-[#53605C] hover:text-[#132A24]',
+                  ? 'bg-[#132A24] text-[#FAF9F6] shadow-2xs'
+                  : 'text-[#4F5D59] hover:text-[#132A24]',
               )}
             >
               NL
@@ -127,10 +130,10 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
               lang="en"
               aria-current={locale === 'en' ? 'true' : undefined}
               className={cn(
-                'inline-flex h-8 min-w-10 items-center justify-center rounded-md px-2.5 text-xs font-semibold tracking-wide transition-colors',
+                'inline-flex h-8 min-w-10 items-center justify-center rounded-full px-3 text-xs font-semibold tracking-wide transition-colors duration-200',
                 locale === 'en'
-                  ? 'bg-[#132A24] text-[#FAF8F4]'
-                  : 'text-[#53605C] hover:text-[#132A24]',
+                  ? 'bg-[#132A24] text-[#FAF9F6] shadow-2xs'
+                  : 'text-[#4F5D59] hover:text-[#132A24]',
               )}
             >
               EN
@@ -139,7 +142,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
 
           <Button
             size="lg"
-            className="h-10 rounded-lg bg-[#132A24] px-4 text-sm font-medium text-[#FAF8F4] hover:bg-[#1D3E35]"
+            className="m3-pill-btn h-10 bg-[#132A24] px-5 text-sm font-medium text-[#FAF9F6] hover:bg-[#1D3E35]"
             render={<Link href={`/${locale}/contact#valuation-form`} />}
           >
             {dict.nav.cta}
@@ -152,7 +155,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
           <div
             role="group"
             aria-label={dict.a11y.languageSwitcher}
-            className="inline-flex items-center rounded-lg border border-border bg-white p-0.5"
+            className="inline-flex items-center rounded-full bg-[#ECEAE2] p-0.5"
           >
             <Link
               href={getSwitchedPath('nl')}
@@ -160,10 +163,10 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
               lang="nl"
               aria-current={locale === 'nl' ? 'true' : undefined}
               className={cn(
-                'inline-flex h-8 min-w-9 items-center justify-center rounded-md px-2 text-xs font-semibold transition-colors',
+                'inline-flex h-8 min-w-9 items-center justify-center rounded-full px-2.5 text-xs font-semibold transition-colors',
                 locale === 'nl'
-                  ? 'bg-[#132A24] text-[#FAF8F4]'
-                  : 'text-[#53605C] hover:text-[#132A24]',
+                  ? 'bg-[#132A24] text-[#FAF9F6]'
+                  : 'text-[#4F5D59] hover:text-[#132A24]',
               )}
             >
               NL
@@ -174,10 +177,10 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
               lang="en"
               aria-current={locale === 'en' ? 'true' : undefined}
               className={cn(
-                'inline-flex h-8 min-w-9 items-center justify-center rounded-md px-2 text-xs font-semibold transition-colors',
+                'inline-flex h-8 min-w-9 items-center justify-center rounded-full px-2.5 text-xs font-semibold transition-colors',
                 locale === 'en'
-                  ? 'bg-[#132A24] text-[#FAF8F4]'
-                  : 'text-[#53605C] hover:text-[#132A24]',
+                  ? 'bg-[#132A24] text-[#FAF9F6]'
+                  : 'text-[#4F5D59] hover:text-[#132A24]',
               )}
             >
               EN
@@ -188,24 +191,24 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
             <SheetTrigger
               render={
                 <Button
-                  variant="outline"
+                  variant="ghost"
                   size="icon-lg"
-                  className="size-10 border-border bg-white text-[#132A24]"
+                  className="size-10 rounded-full bg-[#ECEAE2]/70 text-[#132A24] hover:bg-[#ECEAE2]"
                   aria-label={dict.a11y.openMenu}
                 />
               }
             >
               <Menu className="size-5" aria-hidden="true" />
             </SheetTrigger>
-            <SheetContent side="right" className="w-[86vw] max-w-sm bg-[#FAF8F4] p-0">
-              <SheetHeader className="border-b border-border px-6 py-5 text-left">
+            <SheetContent side="right" className="w-[86vw] max-w-sm rounded-l-3xl bg-[#FAF9F6] p-0">
+              <SheetHeader className="px-6 py-5 text-left">
                 <SheetTitle>
                   <HuurbakenLogo variant="light" />
                 </SheetTitle>
               </SheetHeader>
-              <div className="flex flex-1 flex-col justify-between p-6">
+              <div className="flex flex-1 flex-col justify-between px-4 pb-6">
                 <nav aria-label={dict.a11y.primaryNav}>
-                  <ul className="flex flex-col gap-1.5">
+                  <ul className="flex flex-col gap-1">
                     {navItems.map((item) => {
                       const active = isActive(item.href, item.exact);
                       return (
@@ -215,10 +218,10 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
                             onClick={() => setMobileOpen(false)}
                             aria-current={active ? 'page' : undefined}
                             className={cn(
-                              'flex min-h-12 items-center rounded-lg px-4 text-base font-medium transition-colors',
+                              'flex min-h-12 items-center rounded-full px-5 text-base font-medium transition-colors',
                               active
-                                ? 'bg-[#F3ECE1] text-[#132A24]'
-                                : 'text-[#18201E] hover:bg-[#F1EFE9]',
+                                ? 'bg-[#E4EEE9] text-[#132A24]'
+                                : 'text-[#18201E] hover:bg-[#ECEAE2]/70',
                             )}
                           >
                             {item.label}
@@ -229,10 +232,10 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
                   </ul>
                 </nav>
 
-                <div className="mt-8 space-y-4 border-t border-border pt-6">
+                <div className="mt-8 space-y-3 border-t border-border/70 pt-6 px-2">
                   <a
                     href="tel:+492110004820"
-                    className="flex min-h-12 items-center gap-2.5 rounded-lg bg-white px-4 text-sm font-medium text-[#132A24] ring-1 ring-border tabular-nums"
+                    className="flex min-h-12 items-center gap-2.5 rounded-full bg-[#F4F2EC] px-5 text-sm font-medium text-[#132A24] tabular-nums"
                   >
                     <Phone className="size-4 text-[#B8864B]" aria-hidden="true" />
                     <span>{dict.nav.phoneLabel}</span>
@@ -240,7 +243,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
 
                   <Button
                     size="lg"
-                    className="h-12 w-full rounded-lg bg-[#132A24] text-base font-medium text-[#FAF8F4] hover:bg-[#1D3E35]"
+                    className="m3-pill-btn h-12 w-full bg-[#132A24] text-base font-medium text-[#FAF9F6] hover:bg-[#1D3E35]"
                     render={
                       <Link
                         href={`/${locale}/contact#valuation-form`}

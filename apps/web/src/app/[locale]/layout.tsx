@@ -6,6 +6,7 @@ import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { LocaleHtmlSync } from '@/components/layout/LocaleHtmlSync';
 import { FloatingAssistantWidget } from '@/components/chat/FloatingAssistantWidget';
+import { ScrollMotionEnhancer } from '@/components/motion/ScrollMotionEnhancer';
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -49,6 +50,7 @@ export default async function LocaleLayout({
   return (
     <>
       <LocaleHtmlSync locale={typedLocale} />
+      <ScrollMotionEnhancer />
       <SiteHeader locale={typedLocale} dict={dict} />
       <main id="main-content" className="flex-1">
         {children}

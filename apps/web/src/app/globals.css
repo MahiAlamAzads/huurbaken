@@ -11,16 +11,20 @@
   --font-heading: "Google Sans", "Google Sans Text", system-ui, -apple-system, sans-serif;
   --font-mono: "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace;
 
+  /* Huurbaken Brand + Material 3 Tonal Surface Palette */
   --color-brand-pine: #132A24;
   --color-brand-forest: #1D3E35;
+  --color-brand-tonal: #E4EEE9;
   --color-brand-brass: #B8864B;
   --color-brand-ochre: #C99A5E;
   --color-brand-sand: #F3ECE1;
-  --color-brand-limestone: #FAF8F4;
-  --color-brand-mist: #F1EFE9;
+  --color-brand-limestone: #FAF9F6;
+  --color-brand-surface-low: #F4F2EC;
+  --color-brand-mist: #ECEAE2;
+  --color-brand-surface-high: #E5E2D9;
   --color-brand-ink: #18201E;
-  --color-brand-slate: #53605C;
-  --color-brand-travertine: #E2DDD4;
+  --color-brand-slate: #4F5D59;
+  --color-brand-travertine: #DFDBD1;
   --color-brand-success: #1E6B4B;
 
   --color-ring: var(--ring);
@@ -48,25 +52,30 @@
 }
 
 :root {
-  --background: #FAF8F4;
+  --background: #FAF9F6;
   --foreground: #18201E;
   --card: #FFFFFF;
   --card-foreground: #18201E;
   --popover: #FFFFFF;
   --popover-foreground: #18201E;
   --primary: #132A24;
-  --primary-foreground: #FAF8F4;
-  --secondary: #F1EFE9;
+  --primary-foreground: #FAF9F6;
+  --secondary: #E4EEE9;
   --secondary-foreground: #132A24;
-  --muted: #F1EFE9;
-  --muted-foreground: #53605C;
+  --muted: #F4F2EC;
+  --muted-foreground: #4F5D59;
   --accent: #F3ECE1;
   --accent-foreground: #132A24;
   --destructive: #B42318;
-  --border: #E2DDD4;
-  --input: #7A766E;
-  --ring: #B8864B;
-  --radius: 0.5rem;
+  --border: #DFDBD1;
+  --input: #76736B;
+  --ring: #132A24;
+  --radius: 0.75rem;
+
+  /* Material 3 Motion Curves */
+  --m3-ease-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --m3-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --m3-ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
 }
 
 @layer base {
@@ -75,18 +84,27 @@
   }
 
   html {
-    @apply font-sans scroll-smooth;
+    @apply font-sans;
     scroll-padding-top: 5.5rem;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-background text-foreground;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-heading);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.024em;
   }
 
   input, textarea, select {
@@ -94,7 +112,7 @@
   }
 
   :where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: 3px solid #B8864B;
+    outline: 2.5px solid #132A24;
     outline-offset: 2px;
   }
 
@@ -113,7 +131,171 @@
   }
 }
 
-/* Modern Web Guidance accessible visually-hidden utility (keeps focusable skip links visible on focus) */
+/* ============================================================================
+   Material 3 Surfaces, Interactive Tactility & Compositor-Only Animations
+   ============================================================================ */
+
+.m3-surface-low {
+  background-color: #F4F2EC;
+}
+
+.m3-surface-container {
+  background-color: #ECEAE2;
+}
+
+.m3-card {
+  background-color: #FFFFFF;
+  border-radius: 1.75rem;
+  border: 1px solid rgba(19, 42, 36, 0.07);
+  transition:
+    transform 320ms var(--m3-ease-emphasized),
+    background-color 220ms var(--m3-ease-standard),
+    border-color 220ms var(--m3-ease-standard),
+    box-shadow 320ms var(--m3-ease-emphasized);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .m3-card-interactive:hover {
+    transform: translateY(-3px);
+    border-color: rgba(19, 42, 36, 0.14);
+    box-shadow: 0 10px 28px -12px rgba(19, 42, 36, 0.12);
+  }
+}
+
+.m3-pill-btn {
+  border-radius: 9999px;
+  transition:
+    transform 180ms var(--m3-ease-standard),
+    background-color 200ms var(--m3-ease-standard),
+    color 200ms var(--m3-ease-standard),
+    box-shadow 220ms var(--m3-ease-standard);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .m3-pill-btn:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Top App Bar elevation state toggled via passive scroll observer */
+.m3-top-bar {
+  background-color: rgba(250, 249, 246, 0.88);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 260ms var(--m3-ease-standard),
+    border-color 260ms var(--m3-ease-standard),
+    box-shadow 260ms var(--m3-ease-standard);
+}
+
+.m3-top-bar[data-scrolled="true"] {
+  background-color: rgba(244, 242, 236, 0.94);
+  border-bottom-color: rgba(19, 42, 36, 0.08);
+  box-shadow: 0 1px 12px rgba(19, 42, 36, 0.05);
+}
+
+/* Native CSS Scroll Progress Bar (100% GPU compositor, zero JS) */
+.m3-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 100%;
+  height: 2.5px;
+  background: linear-gradient(90deg, #132A24 0%, #B8864B 100%);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes m3-progress-grow {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .m3-scroll-progress {
+      animation: m3-progress-grow auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* Subtle Hero / Route Entrance (Compositor-only opacity + transform) */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes m3-enter-up {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .m3-enter {
+    animation: m3-enter-up 520ms var(--m3-ease-emphasized) both;
+  }
+
+  .m3-enter-delay-1 {
+    animation: m3-enter-up 560ms var(--m3-ease-emphasized) 70ms both;
+  }
+
+  .m3-enter-delay-2 {
+    animation: m3-enter-up 600ms var(--m3-ease-emphasized) 140ms both;
+  }
+}
+
+/* Scroll-Driven Section & Card Reveal (Native CSS view() with IO fallback) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes m3-scroll-reveal {
+      from {
+        opacity: 0.01;
+        transform: translate3d(0, 20px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .m3-reveal {
+      animation: m3-scroll-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+  }
+
+  /* Fallback ONLY for browsers lacking native view() scroll-driven animations */
+  @supports not ((animation-timeline: view()) and (animation-range: entry)) {
+    .m3-reveal[data-io-ready="true"] {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      transition:
+        opacity 480ms var(--m3-ease-emphasized),
+        transform 480ms var(--m3-ease-emphasized);
+    }
+
+    .m3-reveal[data-io-visible="true"] {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+}
+
+/* Below-the-fold rendering performance hint */
+.m3-section-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 640px;
+}
+
+/* Accessible visually-hidden utility (keeps focusable skip links visible on focus) */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
   clip-path: inset(50%) !important;

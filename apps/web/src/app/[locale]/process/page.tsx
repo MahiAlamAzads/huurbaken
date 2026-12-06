@@ -33,42 +33,45 @@ export default async function ProcessPage({
 
   return (
     <>
-      <section className="border-b border-border bg-[#FAF8F4] py-14 sm:py-20">
-        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B8864B]">
-            {dict.process.eyebrow}
-          </p>
-          <h1 className="mt-3 font-heading text-4xl font-semibold tracking-tight text-[#132A24] sm:text-5xl">
-            {dict.process.heading}
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#53605C] sm:text-lg">
-            {dict.process.subheading}
-          </p>
+      {/* Material 3 Editorial Header */}
+      <section className="pt-14 pb-12 sm:pt-20 sm:pb-16">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <div className="m3-enter max-w-3xl">
+            <p className="text-xs font-medium tracking-[0.06em] text-[#B8864B]">
+              {dict.process.eyebrow}
+            </p>
+            <h1 className="mt-3 font-heading text-4xl font-medium leading-[1.08] tracking-[-0.03em] text-[#132A24] sm:text-5xl">
+              {dict.process.heading}
+            </h1>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#4F5D59] sm:text-lg">
+              {dict.process.subheading}
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* Detailed Step Timeline */}
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <ol className="space-y-6">
+      {/* Clean Material 3 Step Timeline */}
+      <section className="pb-16 sm:pb-24">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <ol className="space-y-4">
             {dict.process.steps.map((step) => (
               <li
                 key={step.number}
-                className="grid grid-cols-1 gap-4 rounded-2xl border border-border bg-white p-6 shadow-xs sm:grid-cols-12 sm:items-center sm:p-8"
+                className="m3-reveal m3-card m3-card-interactive grid grid-cols-1 gap-5 p-6 sm:grid-cols-12 sm:items-start sm:p-8"
               >
-                <div className="flex items-center gap-4 sm:col-span-3">
-                  <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-[#132A24] font-mono text-xl font-semibold text-[#C99A5E] tabular-nums">
+                <div className="flex items-center gap-3.5 sm:col-span-4">
+                  <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#E4EEE9] font-mono text-base font-semibold text-[#132A24] tabular-nums">
                     {step.number}
                   </span>
-                  <span className="rounded-full bg-[#F3ECE1] px-3 py-1 text-xs font-medium text-[#132A24]">
+                  <span className="rounded-full bg-[#F4F2EC] px-3.5 py-1.5 text-xs font-medium text-[#4F5D59]">
                     {step.duration}
                   </span>
                 </div>
-                <div className="sm:col-span-9">
-                  <h2 className="font-heading text-xl font-semibold text-[#132A24]">
+                <div className="sm:col-span-8">
+                  <h2 className="font-heading text-xl font-medium text-[#132A24]">
                     {step.title}
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#53605C] sm:text-base">
+                  <p className="mt-2 text-sm leading-relaxed text-[#4F5D59] sm:text-base">
                     {step.description}
                   </p>
                 </div>
@@ -76,10 +79,10 @@ export default async function ProcessPage({
             ))}
           </ol>
 
-          <div className="mt-10 text-center">
+          <div className="m3-reveal mt-10">
             <Button
               size="lg"
-              className="h-12 rounded-lg bg-[#132A24] px-7 text-base font-medium text-[#FAF8F4] hover:bg-[#1D3E35]"
+              className="m3-pill-btn h-12 bg-[#132A24] px-7 text-sm font-medium text-[#FAF9F6] hover:bg-[#1D3E35]"
               render={<Link href={`/${typedLocale}/contact#valuation-form`} />}
             >
               {dict.hero.primaryCta}
@@ -89,46 +92,48 @@ export default async function ProcessPage({
         </div>
       </section>
 
-      {/* Tenant Protection & Document Checklist */}
-      <section className="border-y border-border bg-[#F1EFE9] py-16 sm:py-24">
+      {/* Tenant Protection & Document Checklist — Material 3 Tonal Split */}
+      <section className="m3-section-auto py-8 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-            {/* Tenant protection */}
-            <div className="rounded-2xl bg-[#132A24] p-8 text-[#FAF8F4] sm:p-10">
-              <span className="inline-flex size-11 items-center justify-center rounded-xl bg-white/10 text-[#C99A5E]">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div className="m3-reveal rounded-[32px] bg-[#132A24] p-8 text-[#FAF9F6] sm:p-11">
+              <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-white/10 text-[#C99A5E]">
                 <ShieldCheck className="size-6" aria-hidden="true" />
               </span>
-              <h2 className="mt-5 font-heading text-2xl font-semibold text-[#FAF8F4]">
+              <h2 className="mt-6 font-heading text-2xl font-medium text-[#FAF9F6] sm:text-3xl">
                 {dict.process.tenantProtectionTitle}
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#D8DDD9] sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-[#D6DDD9] sm:text-base">
                 {dict.process.tenantProtectionBody}
               </p>
-              <ul className="mt-6 space-y-3 border-t border-white/15 pt-6">
+              <ul className="mt-7 space-y-3.5 border-t border-white/12 pt-6">
                 {dict.process.tenantProtectionPoints.map((pt, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-sm text-[#FAF8F4]">
-                    <Check className="mt-0.5 size-4 shrink-0 text-[#C99A5E]" aria-hidden="true" />
+                  <li key={i} className="flex items-start gap-3 text-sm text-[#FAF9F6]">
+                    <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-white/12 text-[#C99A5E]">
+                      <Check className="size-3.5" aria-hidden="true" />
+                    </span>
                     <span>{pt}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Documents checklist */}
-            <div className="rounded-2xl border border-border bg-white p-8 sm:p-10">
-              <span className="inline-flex size-11 items-center justify-center rounded-xl bg-[#F3ECE1] text-[#132A24]">
+            <div className="m3-reveal m3-surface-low rounded-[32px] p-8 sm:p-11">
+              <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-[#E4EEE9] text-[#132A24]">
                 <FileText className="size-6" aria-hidden="true" />
               </span>
-              <h2 className="mt-5 font-heading text-2xl font-semibold text-[#132A24]">
+              <h2 className="mt-6 font-heading text-2xl font-medium text-[#132A24] sm:text-3xl">
                 {dict.process.documentsTitle}
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#53605C] sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-[#4F5D59] sm:text-base">
                 {dict.process.documentsIntro}
               </p>
-              <ul className="mt-6 space-y-3 border-t border-border pt-6">
+              <ul className="mt-7 space-y-3.5 border-t border-[#132A24]/10 pt-6">
                 {dict.process.documentsList.map((doc, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-sm text-[#18201E]">
-                    <Check className="mt-0.5 size-4 shrink-0 text-[#1E6B4B]" aria-hidden="true" />
+                  <li key={i} className="flex items-start gap-3 text-sm text-[#18201E]">
+                    <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-white text-[#1E6B4B]">
+                      <Check className="size-3.5" aria-hidden="true" />
+                    </span>
                     <span>{doc}</span>
                   </li>
                 ))}

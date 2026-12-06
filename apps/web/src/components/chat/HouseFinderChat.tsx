@@ -191,8 +191,10 @@ export function HouseFinderChat({
   return (
     <div
       className={cn(
-        'flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm',
-        compact ? 'h-[540px] max-h-[75vh]' : 'min-h-[600px]',
+        'flex flex-col overflow-hidden bg-white',
+        compact
+          ? 'h-[540px] max-h-[75vh]'
+          : 'min-h-[600px] rounded-[28px] border border-[#132A24]/8 shadow-xs',
       )}
     >
       {/* Transcript area */}
@@ -465,7 +467,7 @@ export function HouseFinderChat({
             type="submit"
             size="lg"
             disabled={loading || !input.trim()}
-            className="h-12 shrink-0 rounded-xl bg-[#132A24] px-4 text-sm font-medium text-[#FAF8F4] hover:bg-[#1D3E35]"
+            className="m3-pill-btn h-12 shrink-0 bg-[#132A24] px-5 text-sm font-medium text-[#FAF9F6] hover:bg-[#1D3E35]"
           >
             <SendHorizontal className="size-4" aria-hidden="true" />
             <span className="hidden sm:inline">{dict.sendButton}</span>

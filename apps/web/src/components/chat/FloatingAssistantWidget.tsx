@@ -20,7 +20,6 @@ export function FloatingAssistantWidget({
   const pathname = usePathname() || '';
   const [open, setOpen] = useState(false);
 
-  // Hide floating widget on the dedicated full-page assistant or admin routes
   if (pathname.endsWith('/assistant') || pathname.includes('/admin')) {
     return null;
   }
@@ -30,18 +29,18 @@ export function FloatingAssistantWidget({
       {open && (
         <section
           aria-label={dict.widgetTitle}
-          className="mb-3 w-[calc(100vw-2rem)] max-w-[440px] overflow-hidden rounded-2xl border border-[#132A24]/15 bg-white shadow-2xl"
+          className="m3-enter mb-3 w-[calc(100vw-2rem)] max-w-[430px] overflow-hidden rounded-[28px] border border-[#132A24]/12 bg-white shadow-2xl"
         >
-          <div className="flex items-center justify-between bg-[#132A24] px-4 py-3 text-[#FAF8F4]">
+          <div className="flex items-center justify-between bg-[#132A24] px-5 py-3.5 text-[#FAF9F6]">
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex size-8 items-center justify-center rounded-lg bg-[#C99A5E]/20 text-[#C99A5E]">
+              <span className="inline-flex size-8 items-center justify-center rounded-full bg-white/12 text-[#C99A5E]">
                 <Sparkles className="size-4" aria-hidden="true" />
               </span>
               <div>
-                <h2 className="font-heading text-sm font-semibold leading-tight text-[#FAF8F4]">
+                <h2 className="font-heading text-sm font-medium leading-tight text-[#FAF9F6]">
                   {dict.widgetTitle}
                 </h2>
-                <p className="text-[11px] text-[#D8DDD9]">{dict.widgetSubtitle}</p>
+                <p className="text-[11px] text-[#D6DDD9]">{dict.widgetSubtitle}</p>
               </div>
             </div>
             <div className="flex items-center gap-1">
@@ -49,7 +48,7 @@ export function FloatingAssistantWidget({
                 href={`/${locale}/assistant`}
                 onClick={() => setOpen(false)}
                 aria-label={dict.fullPageLink}
-                className="inline-flex size-8 items-center justify-center rounded-lg text-[#D8DDD9] transition-colors hover:bg-white/10 hover:text-white"
+                className="inline-flex size-8 items-center justify-center rounded-full text-[#D6DDD9] transition-colors hover:bg-white/10 hover:text-white"
               >
                 <Maximize2 className="size-4" aria-hidden="true" />
               </Link>
@@ -57,7 +56,7 @@ export function FloatingAssistantWidget({
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label={dict.widgetCloseLabel}
-                className="inline-flex size-8 items-center justify-center rounded-lg text-[#D8DDD9] transition-colors hover:bg-white/10 hover:text-white"
+                className="inline-flex size-8 items-center justify-center rounded-full text-[#D6DDD9] transition-colors hover:bg-white/10 hover:text-white"
               >
                 <X className="size-4" aria-hidden="true" />
               </button>
@@ -68,12 +67,13 @@ export function FloatingAssistantWidget({
         </section>
       )}
 
+      {/* Material 3 Extended FAB */}
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label={open ? dict.widgetCloseLabel : dict.widgetOpenLabel}
-        className="ml-auto flex min-h-12 items-center gap-2.5 rounded-full border border-[#C99A5E]/40 bg-[#132A24] px-5 py-3 text-sm font-medium text-[#FAF8F4] shadow-lg transition-all hover:bg-[#1D3E35] hover:shadow-xl"
+        className="m3-pill-btn ml-auto flex min-h-14 items-center gap-2.5 bg-[#132A24] px-5 py-3.5 text-sm font-medium text-[#FAF9F6] shadow-lg hover:bg-[#1D3E35] hover:shadow-xl"
       >
         {open ? (
           <X className="size-4 text-[#C99A5E]" aria-hidden="true" />

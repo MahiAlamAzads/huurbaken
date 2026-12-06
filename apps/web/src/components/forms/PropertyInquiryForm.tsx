@@ -283,11 +283,11 @@ export function PropertyInquiryForm({
   }
 
   return (
-    <div className="rounded-2xl border border-border bg-white shadow-sm">
-      {/* Header strip */}
-      <div className="border-b border-border/80 bg-[#FAF8F4]/70 px-6 py-5 sm:px-8 sm:py-6 rounded-t-2xl">
+    <div className="overflow-hidden rounded-[28px] border border-[#132A24]/8 bg-white shadow-xs">
+      {/* Material 3 Tonal Form Header */}
+      <div className="bg-[#F4F2EC] px-6 py-6 sm:px-8 sm:py-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <Badge className="bg-[#F3ECE1] text-[#132A24] hover:bg-[#F3ECE1] border border-[#B8864B]/25 px-3 py-1 text-xs font-medium">
+          <Badge className="rounded-full bg-white text-[#132A24] hover:bg-white border-0 px-3.5 py-1 text-xs font-medium">
             <Lock className="mr-1.5 size-3.5 text-[#B8864B]" aria-hidden="true" />
             {dict.badge}
           </Badge>
@@ -298,10 +298,10 @@ export function PropertyInquiryForm({
               <li
                 aria-current={step === 1 ? 'step' : undefined}
                 className={cn(
-                  'rounded-full px-3 py-1 transition-colors',
+                  'rounded-full px-3.5 py-1.5 transition-colors',
                   step === 1
-                    ? 'bg-[#132A24] text-[#FAF8F4]'
-                    : 'bg-[#1E6B4B]/12 text-[#1E6B4B]',
+                    ? 'bg-[#132A24] text-[#FAF9F6]'
+                    : 'bg-[#E4EEE9] text-[#132A24]',
                 )}
               >
                 {dict.step1Title}
@@ -309,10 +309,10 @@ export function PropertyInquiryForm({
               <li
                 aria-current={step === 2 ? 'step' : undefined}
                 className={cn(
-                  'rounded-full px-3 py-1 transition-colors',
+                  'rounded-full px-3.5 py-1.5 transition-colors',
                   step === 2
-                    ? 'bg-[#132A24] text-[#FAF8F4]'
-                    : 'bg-[#F1EFE9] text-[#53605C]',
+                    ? 'bg-[#132A24] text-[#FAF9F6]'
+                    : 'bg-white text-[#4F5D59]',
                 )}
               >
                 {dict.step2Title}
@@ -324,13 +324,13 @@ export function PropertyInquiryForm({
         <h2
           id={formHeadingId}
           className={cn(
-            'mt-3 font-heading font-semibold text-[#132A24]',
+            'mt-4 font-heading font-medium text-[#132A24]',
             compact ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl',
           )}
         >
           {dict.heading}
         </h2>
-        <p className="mt-1.5 text-sm leading-relaxed text-[#53605C]">
+        <p className="mt-1.5 text-sm leading-relaxed text-[#4F5D59]">
           {dict.subheading}
         </p>
       </div>
@@ -568,7 +568,7 @@ export function PropertyInquiryForm({
               type="button"
               size="lg"
               onClick={handleNextStep}
-              className="h-12 rounded-lg bg-[#132A24] px-6 text-base font-medium text-[#FAF8F4] hover:bg-[#1D3E35]"
+              className="m3-pill-btn h-12 bg-[#132A24] px-7 text-sm font-medium text-[#FAF9F6] hover:bg-[#1D3E35]"
             >
               {dict.nextButton}
               <ArrowRight className="size-4" aria-hidden="true" />
@@ -796,11 +796,11 @@ export function PropertyInquiryForm({
           <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
             <Button
               type="button"
-              variant="outline"
+              variant="secondary"
               size="lg"
               onClick={handleBackStep}
               disabled={isSubmitting}
-              className="h-12 border-border px-5 text-sm font-medium text-[#132A24]"
+              className="m3-pill-btn h-12 bg-[#F4F2EC] px-6 text-sm font-medium text-[#132A24] hover:bg-[#ECEAE2]"
             >
               <ArrowLeft className="size-4" aria-hidden="true" />
               {dict.backButton}
@@ -810,7 +810,7 @@ export function PropertyInquiryForm({
               type="submit"
               size="lg"
               disabled={isSubmitting}
-              className="h-12 rounded-lg bg-[#132A24] px-7 text-base font-medium text-[#FAF8F4] hover:bg-[#1D3E35]"
+              className="m3-pill-btn h-12 bg-[#132A24] px-7 text-sm font-medium text-[#FAF9F6] hover:bg-[#1D3E35]"
             >
               {isSubmitting ? dict.submittingButton : dict.submitButton}
               {!isSubmitting && <ArrowRight className="size-4" aria-hidden="true" />}
