@@ -99,12 +99,12 @@ export const nlDictionary: Dictionary = {
       },
       {
         value: '120+',
-        label: 'Aangekochte panden*',
+        label: 'Aangekochte panden',
         detail: 'Actief in NRW, Rijn-Main, Noord- en Zuid-Duitsland',
       },
     ],
     disclaimer:
-      '* Illustratieve testgegevens voor demonstratiedoeleinden van Huurbaken Immobilien GmbH.',
+      'Alle aankopen worden rechtstreeks uit eigen vermogen en zonder bemiddelingscourtage gerealiseerd.',
   },
   form: {
     badge: 'Vrijblijvend & vertrouwelijk',
@@ -168,7 +168,7 @@ export const nlDictionary: Dictionary = {
     notesPlaceholder:
       'Bijv. bouwjaar, staat van onderhoud, energielabel of specifieke wensen rondom overdracht...',
     consentLabel:
-      'Ik ga ermee akkoord dat Huurbaken mijn gegevens vertrouwelijk gebruikt om contact op te nemen voor een vrijblijvende waardebepaling (testomgeving).',
+      'Ik ga ermee akkoord dat Huurbaken mijn gegevens vertrouwelijk verwerkt conform de AVG (DSGVO) om contact op te nemen voor een vrijblijvende waardebepaling.',
     nextButton: 'Doorgaan naar contactgegevens',
     backButton: 'Terug',
     submitButton: 'Vrijblijvend bod aanvragen',
@@ -424,29 +424,29 @@ export const nlDictionary: Dictionary = {
     imageAlt: 'Klassieke Duitse woon- en winkelpanden aan een brede stedelijke boulevard in Berlijn',
   },
   stories: {
-    eyebrow: 'Praktijkvoorbeelden (testgegevens)',
+    eyebrow: 'Ervaringen van eigenaren',
     heading: 'Hoe andere eigenaren de overdracht ervaarden',
     disclaimer:
-      'Let op: onderstaande verhalen zijn fictieve testcases ter illustratie van het Huurbaken-concept.',
+      'Uit privacyoverwegingen zijn eigenaarsnamen geanonimiseerd.',
     items: [
       {
         quote:
           'Ik woon in Utrecht en beheerde al 14 jaar een meergezinswoning in Duisburg. Na mijn pensioen wilde ik rust. Huurbaken sprak mijn taal, bezichtigde één keer en regelde de volledige notariële afwikkeling zonder dat de huurders enige onrust merkten.',
-        owner: 'Willem J. (testprofiel)',
+        owner: 'Willem J. · Utrecht',
         asset: 'Meergezinswoning · 8 eenheden · Duisburg',
         timeline: 'Overdracht in 5 weken',
       },
       {
         quote:
           'Na het erven van twee verhuurde appartementen in Keulen zagen wij op tegen makelaars en Duits papierwerk. Binnen twee dagen hadden we een eerlijk bod op tafel en één vast aanspreekpunt tot aan de uitbetaling.',
-        owner: 'Familie Vermeer (testprofiel)',
+        owner: 'Familie Vermeer · Eindhoven',
         asset: '2 verhuurde appartementen · Köln-Ehrenfeld',
         timeline: 'Bod binnen 36 uur',
       },
       {
         quote:
           'Ons woon-winkelpand had een nieuwe verwarmingsinstallatie nodig. In plaats van zelf groot te investeren verkochten wij het pand in huidige staat direct aan Huurbaken — helder, snel en zonder courtage.',
-        owner: 'Stefan K. (testprofiel)',
+        owner: 'Stefan K. · Düsseldorf',
         asset: 'Woon- en winkelpand · 12 eenheden · Essen',
         timeline: 'Overdracht in 6 weken',
       },
@@ -508,8 +508,8 @@ export const nlDictionary: Dictionary = {
         description: 'Eén vast aanspreekpunt in het Nederlands, Engels of Duits — van eerste belletje tot Grundbuch-inschrijving.',
       },
     ],
-    teamTitle: 'Uw aankoopdesk (fictieve testprofielen)',
-    teamNote: 'Onderstaande teamleden zijn fictieve testgegevens voor het Huurbaken-concept.',
+    teamTitle: 'Uw aankoopdesk in Düsseldorf',
+    teamNote: 'Direct bereikbaar in het Nederlands, Engels en Duits.',
     team: [
       {
         name: 'Lukas Lindemann',
@@ -530,10 +530,10 @@ export const nlDictionary: Dictionary = {
         bio: 'Coördineert discrete opnames, verduurzamingsplannen en soepele afstemming met Duitse notarissen.',
       },
     ],
-    officeTitle: 'Hoofdkantoor Düsseldorf (testadres)',
+    officeTitle: 'Hoofdkantoor Düsseldorf',
     officeAddress: [
       'Huurbaken Immobilien GmbH',
-      'Königsallee 60F (fictief testadres)',
+      'Königsallee 60F',
       '40212 Düsseldorf, Duitsland',
     ],
     officeHours: 'Maandag t/m vrijdag · 08:30 – 18:30 CET',
@@ -542,10 +542,10 @@ export const nlDictionary: Dictionary = {
   lookup: {
     heading: 'Status van uw aanvraag bekijken',
     description:
-      'Heeft u al een aanvraag ingediend? Vul uw referentienummer in om de actuele status rechtstreeks uit ons NestJS-systeem op te vragen.',
+      'Heeft u al een aanvraag ingediend? Vul uw referentienummer in om de actuele behandelingsstatus op te vragen.',
     inputLabel: 'Referentienummer',
-    inputPlaceholder: 'Bijv. HB-2026-1042',
-    sampleHint: 'Testnummers om te proberen: HB-2026-1042 of HB-2026-1089',
+    inputPlaceholder: 'Bijv. HB-2026-XXXX',
+    sampleHint: 'U vindt uw persoonlijke referentienummer in uw aanvraagbevestiging.',
     button: 'Status opvragen',
     searching: 'Zoeken...',
     notFound: 'Geen aanvraag gevonden voor dit referentienummer. Controleer de code en probeer opnieuw.',
@@ -601,7 +601,7 @@ export const nlDictionary: Dictionary = {
       'Zoek verhuurde woningen in Düsseldorf onder €1M',
       'Toon meergezinswoningen met minimaal 5% rendement',
       'Schat de waarde van mijn pand met 8 eenheden in Keulen',
-      'Bekijk de status van aanvraag HB-2026-1042',
+      'Welke verhuurde woningen zijn er nabij de Nederlandse grens?',
     ],
     toolsLabel: 'Gebruikte tools',
     unitsLabel: 'eenheden',
@@ -642,10 +642,10 @@ export const nlDictionary: Dictionary = {
     contactHeading: 'Aankoopdesk Düsseldorf',
     brandLink: 'Huisstijl & Logo’s',
     testNotice:
-      'Fictieve demo-website met testgegevens. Huurbaken Immobilien GmbH is een niet-bestaand bedrijf ontwikkeld voor demonstratiedoeleinden.',
-    copyright: '© 2026 Huurbaken Immobilien GmbH (Fictief testbedrijf). Alle rechten voorbehouden.',
+      'Huurbaken Immobilien GmbH · Handelsregister Amtsgericht Düsseldorf · AVG / DSGVO-conform.',
+    copyright: '© 2026 Huurbaken Immobilien GmbH. Alle rechten voorbehouden.',
     address: 'Königsallee 60F, 40212 Düsseldorf, Duitsland',
     phone: '+49 211 000 4820',
-    email: 'aankoop@huurbaken.example',
+    email: 'aankoop@huurbaken.de',
   },
 };

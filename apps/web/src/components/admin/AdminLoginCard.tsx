@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { AlertCircle, Eye, EyeOff, KeyRound, Lock, ShieldCheck } from 'lucide-react';
+import { AlertCircle, Eye, EyeOff, Lock } from 'lucide-react';
 import type { Locale } from '@/i18n/config';
 import { adminLogin } from '@/lib/api';
 import { HuurbakenLogo } from '@/components/brand/HuurbakenLogo';
@@ -35,20 +35,14 @@ export function AdminLoginCard({ locale, onAuthenticated }: AdminLoginCardProps)
       const res = await adminLogin(email.trim(), password);
       onAuthenticated({ token: res.token, user: res.user });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Login failed');
+      setError(err instanceof Error ? err.message : 'Invalid credentials');
     } finally {
       setLoading(false);
     }
   };
 
-  const fillDemo = () => {
-    setEmail('admin@huurbaken.example');
-    setPassword('Huurbaken2026!');
-    setError(null);
-  };
-
   return (
-    <div className="mx-auto max-w-md py-12 sm:py-20">
+    <div className="mx-auto max-w-md py-14 sm:py-24">
       <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-md">
         <div className="bg-[#132A24] px-6 py-7 text-[#FAF8F4] sm:px-8">
           <HuurbakenLogo variant="dark" />
@@ -73,7 +67,7 @@ export function AdminLoginCard({ locale, onAuthenticated }: AdminLoginCardProps)
               spellCheck={false}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@huurbaken.example"
+              placeholder="name@huurbaken.de"
               className="h-12 border-[#7A766E] bg-white text-base"
             />
           </div>
@@ -128,30 +122,6 @@ export function AdminLoginCard({ locale, onAuthenticated }: AdminLoginCardProps)
             <Lock className="size-4" aria-hidden="true" />
             {loading ? t.signingIn : t.signIn}
           </Button>
-
-          {/* Demo access helper */}
-          <div className="rounded-xl border border-[#B8864B]/30 bg-[#FAF8F4] p-4">
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#132A24]">
-                <KeyRound className="size-3.5 text-[#B8864B]" aria-hidden="true" />
-                {t.demoHintTitle}
-              </span>
-              <button
-                type="button"
-                onClick={fillDemo}
-                className="text-xs font-semibold text-[#132A24] underline decoration-[#B8864B] underline-offset-4 hover:text-[#1D3E35]"
-              >
-                {t.fillDemo}
-              </button>
-            </div>
-            <p className="mt-2 font-mono text-xs text-[#53605C]">
-              admin@huurbaken.example / Huurbaken2026!
-            </p>
-            <p className="mt-1.5 flex items-center gap-1.5 text-[11px] text-[#1E6B4B]">
-              <ShieldCheck className="size-3.5 shrink-0" aria-hidden="true" />
-              <span>Protected by NestJS HMAC-SHA256 Bearer Guard</span>
-            </p>
-          </div>
         </form>
       </div>
     </div>

@@ -11,7 +11,6 @@ import {
   Post,
   Query,
   Req,
-  UnauthorizedException,
   UseGuards,
 } from '@nestjs/common';
 import { InquiriesService } from '../inquiries/inquiries.service';
@@ -20,8 +19,8 @@ import { AgentService } from '../agent/agent.service';
 import {
   AdminAuthGuard,
   type AdminSessionPayload,
-  getAdminCredentials,
   signAdminToken,
+  verifyAdminCredentials,
 } from './admin.auth';
 import {
   AdminLoginDto,
@@ -42,19 +41,13 @@ export class AdminController {
   @Post('login')
   @HttpCode(HttpStatus.OK)
   login(@Body() dto: AdminLoginDto) {
-    const creds = getAdminCredentials();
-    if (
-      dto.email.trim().toLowerCase() !== creds.email ||
-      dto.password !== creds.password
-    ) {
-      throw new UnauthorizedException('Invalid admin email or password.');
-    }
+    const verified = verifyAdminCredentials(dto.email, dto.password);
 
     const session: AdminSessionPayload = {
-      email: creds.email,
-      name: 'Lukas Lindemann',
+      email: verified.email,
+      name: verified.name,
       role: 'acquisition_director',
-      exp: Date.now() + 1000 * 60 * 60 * 12, // 12h session
+      exp: Date.now() + 1000 * 60 * 60 * 12,
     };
 
     return {
@@ -70,9 +63,13 @@ export class AdminController {
 
   @UseGuards(AdminAuthGuard)
   @Get('analytics')
-  getAnalytics() {
-    const inquiryAnalytics = this.inquiriesService.getAnalytics();
-    const properties = this.propertiesService.findAll();
+  async getAnalytics() {
+    const [inquiryAnalytics, properties, agent] = await Promise.all([
+      this.inquiriesService.getAnalytics(),
+      this.propertiesService.findAll(),
+      this.agentService.getAgentStatus(),
+    ]);
+
     const avgGrossYieldPercent =
       properties.length > 0
         ? Number(
@@ -92,7 +89,7 @@ export class AdminController {
         avgGrossYieldPercent,
         totalCatalogValueEur,
       },
-      agent: this.agentService.getAgentStatus(),
+      agent,
     };
   }
 
@@ -130,7 +127,7 @@ export class AdminController {
     return this.inquiriesService.updateAdmin(
       referenceCode,
       dto,
-      req.adminUser?.name || 'Admin Desk',
+      req.adminUser?.name || 'Acquisition Desk',
     );
   }
 
@@ -147,7 +144,7 @@ export class AdminController {
     @Param('referenceCode') referenceCode: string,
     @Body() dto: AiBriefDto,
   ) {
-    const inquiry = this.inquiriesService.findFullByReferenceCode(referenceCode);
+    const inquiry = await this.inquiriesService.findFullByReferenceCode(referenceCode);
     return this.agentService.generateUnderwritingBrief(
       inquiry,
       dto.locale || inquiry.locale,

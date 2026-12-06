@@ -187,14 +187,15 @@ export function computeOfferEstimate(params: {
 
 export function createHuurbakenTools(
   inquiriesService: InquiriesService,
-  getCatalog: () => CatalogProperty[],
+  getCatalog: () => Promise<CatalogProperty[]>,
   artifacts: AgentToolArtifacts,
   locale: 'nl' | 'en',
 ) {
   const searchHousesTool = tool(
     async (input) => {
       artifacts.toolsUsed.push('search_houses');
-      const matches = filterCatalogProperties(getCatalog(), input);
+      const catalog = await getCatalog();
+      const matches = filterCatalogProperties(catalog, input);
       const topMatches = matches.slice(0, 6);
       const existingIds = new Set(artifacts.properties.map((p) => p.id));
       for (const prop of topMatches) {
@@ -249,7 +250,8 @@ export function createHuurbakenTools(
   const getHouseDetailsTool = tool(
     async ({ propertyId }) => {
       artifacts.toolsUsed.push('get_house_details');
-      const found = getCatalog().find(
+      const catalog = await getCatalog();
+      const found = catalog.find(
         (p) => p.id.toUpperCase() === propertyId.trim().toUpperCase(),
       );
       if (!found) {
@@ -303,7 +305,7 @@ export function createHuurbakenTools(
   const createOwnerInquiryTool = tool(
     async (input) => {
       artifacts.toolsUsed.push('create_owner_inquiry');
-      const created = inquiriesService.create({
+      const created = await inquiriesService.create({
         locale,
         propertyType: input.propertyType,
         city: input.city,
@@ -348,7 +350,7 @@ export function createHuurbakenTools(
     async ({ referenceCode }) => {
       artifacts.toolsUsed.push('check_inquiry_status');
       try {
-        const status = inquiriesService.findByReferenceCode(referenceCode);
+        const status = await inquiriesService.findByReferenceCode(referenceCode);
         artifacts.inquiryStatus = status;
         return JSON.stringify(status);
       } catch {

@@ -180,7 +180,7 @@ export interface AgentValuationEstimate {
 
 export interface AgentChatResponse {
   reply: string;
-  engine: 'gemini-langchain' | 'langchain-tools-fallback';
+  engine: 'gemini-langchain';
   model: string;
   geminiConfigured: boolean;
   toolsUsed: string[];
@@ -382,7 +382,7 @@ export async function generateAdminAiBrief(
   locale: 'nl' | 'en',
 ): Promise<{
   brief: string;
-  engine: 'gemini-langchain' | 'template-fallback';
+  engine: 'gemini-langchain';
   model: string;
   generatedAt: string;
 }> {

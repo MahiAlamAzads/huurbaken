@@ -1,11 +1,10 @@
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { randomBytes } from 'node:crypto';
-import * as fs from 'node:fs';
-import * as os from 'node:os';
-import * as path from 'node:path';
+import { DatabaseService } from '../database/database.service';
 import { CreateInquiryDto } from './dto/create-inquiry.dto';
 import {
   INQUIRY_STATUSES,
+  InquiryActivityEntry,
   InquiryPriority,
   InquiryPublicStatus,
   InquiryStatus,
@@ -21,236 +20,79 @@ export interface UpdateInquiryAdminInput {
   internalNotes?: string;
 }
 
-const SEED_INQUIRIES: PropertyInquiry[] = [
-  {
-    id: 'seed-1',
-    referenceCode: 'HB-2026-1042',
-    locale: 'nl',
-    propertyType: 'multi_family',
-    city: 'Düsseldorf',
-    postalCode: '40213',
-    unitsCount: '6-15',
-    estimatedAnnualRent: '75k_200k',
-    timeframe: '3_months',
-    ownerName: 'Hendrik van der Berg',
-    email: 'h.vanderberg@example.nl',
-    phone: '+31 6 12345678',
-    preferredContactTime: 'morning',
-    notes: '9 rented apartments in Bilk, long-term tenants, roof renewed in 2021.',
-    status: 'under_review',
-    priority: 'high',
-    advisorDesk: 'NRW & Rhine-Ruhr Desk',
-    indicativeOfferLowEur: 1420000,
-    indicativeOfferHighEur: 1620000,
-    internalNotes: 'Dutch private owner retiring. Rent roll requested; strong Bilk micro-location.',
-    activityLog: [
-      { at: '2026-12-04T09:15:00.000Z', actor: 'System', action: 'Inquiry submitted via web form (NL)' },
-      { at: '2026-12-04T11:40:00.000Z', actor: 'Sanne van Dijk', action: 'Moved to Under Review & called owner' },
-    ],
-    submittedAt: '2026-12-04T09:15:00.000Z',
-    updatedAt: '2026-12-04T11:40:00.000Z',
-  },
-  {
-    id: 'seed-2',
-    referenceCode: 'HB-2026-1089',
-    locale: 'en',
-    propertyType: 'mixed_use',
-    city: 'Köln',
-    postalCode: '50667',
-    unitsCount: '16-40',
-    estimatedAnnualRent: 'over_200k',
-    timeframe: '6_months',
-    ownerName: 'Markus Lindner',
-    email: 'm.lindner@example.de',
-    phone: '+49 170 4412090',
-    preferredContactTime: 'afternoon',
-    notes: 'Corner residential and ground-floor bakery/pharmacy asset, 82% residential.',
-    status: 'indicative_offer_ready',
-    priority: 'high',
-    advisorDesk: 'NRW & Rhine-Ruhr Desk',
-    indicativeOfferLowEur: 3650000,
-    indicativeOfferHighEur: 4050000,
-    internalNotes: 'Indicative offer sheet approved by IC. Presentation call scheduled.',
-    activityLog: [
-      { at: '2026-12-05T14:30:00.000Z', actor: 'System', action: 'Inquiry submitted via web form (EN)' },
-      { at: '2026-12-06T08:50:00.000Z', actor: 'Lukas Lindemann', action: 'Set indicative range €3.65M – €4.05M' },
-    ],
-    submittedAt: '2026-12-05T14:30:00.000Z',
-    updatedAt: '2026-12-06T08:50:00.000Z',
-  },
-  {
-    id: 'seed-3',
-    referenceCode: 'HB-2026-1114',
-    locale: 'nl',
-    propertyType: 'single_family',
-    city: 'Münster',
-    postalCode: '48161',
-    unitsCount: '1',
-    estimatedAnnualRent: 'under_25k',
-    timeframe: 'asap',
-    ownerName: 'Marjan Vermeer',
-    email: 'm.vermeer@example.nl',
-    phone: '+31 6 88210443',
-    preferredContactTime: 'evening',
-    notes: 'Inherited rented semi-detached home in Gievenbeck. Wants discreet off-market sale.',
-    status: 'inspection_scheduled',
-    priority: 'normal',
-    advisorDesk: 'NRW & Rhine-Ruhr Desk',
-    indicativeOfferLowEur: 430000,
-    indicativeOfferHighEur: 475000,
-    internalNotes: 'Single discreet walkthrough booked with Dr. Martin Weber for next Tuesday.',
-    activityLog: [
-      { at: '2026-12-02T16:20:00.000Z', actor: 'System', action: 'Inquiry submitted via web form (NL)' },
-      { at: '2026-12-03T10:05:00.000Z', actor: 'Sanne van Dijk', action: 'Indicative offer accepted in principle' },
-      { at: '2026-12-05T09:10:00.000Z', actor: 'Dr. Martin Weber', action: 'Scheduled single discreet inspection' },
-    ],
-    submittedAt: '2026-12-02T16:20:00.000Z',
-    updatedAt: '2026-12-05T09:10:00.000Z',
-  },
-  {
-    id: 'seed-4',
-    referenceCode: 'HB-2026-1128',
-    locale: 'en',
-    propertyType: 'multi_family',
-    city: 'Berlin',
-    postalCode: '10243',
-    unitsCount: '6-15',
-    estimatedAnnualRent: '75k_200k',
-    timeframe: '3_months',
-    ownerName: 'Claire Hoffmann',
-    email: 'c.hoffmann@example.com',
-    phone: '+44 7700 900412',
-    preferredContactTime: 'morning',
-    notes: '11-unit Altbau block in Friedrichshain, energy class E, heating upgrade pending.',
-    status: 'notary_closing',
-    priority: 'high',
-    advisorDesk: 'Berlin & East Germany Desk',
-    indicativeOfferLowEur: 2450000,
-    indicativeOfferHighEur: 2550000,
-    internalNotes: 'Draft Kaufvertrag circulated with Berlin notary; target completion 18 Dec.',
-    activityLog: [
-      { at: '2026-11-26T12:10:00.000Z', actor: 'System', action: 'Inquiry submitted via web form (EN)' },
-      { at: '2026-12-01T15:30:00.000Z', actor: 'Lukas Lindemann', action: 'Binding offer signed at €2.50M' },
-      { at: '2026-12-05T17:00:00.000Z', actor: 'Dr. Martin Weber', action: 'Notary deed draft sent to seller' },
-    ],
-    submittedAt: '2026-11-26T12:10:00.000Z',
-    updatedAt: '2026-12-05T17:00:00.000Z',
-  },
-  {
-    id: 'seed-5',
-    referenceCode: 'HB-2026-1153',
-    locale: 'nl',
-    propertyType: 'apartment',
-    city: 'Hamburg',
-    postalCode: '20255',
-    unitsCount: '2-5',
-    estimatedAnnualRent: '25k_75k',
-    timeframe: 'exploring',
-    ownerName: 'Pieter de Groot',
-    email: 'p.degroot@example.nl',
-    phone: '+31 6 55109283',
-    preferredContactTime: 'anytime',
-    notes: 'Package of 3 rented flats in Eimsbüttel, owned since 2014.',
-    status: 'received',
-    priority: 'normal',
-    advisorDesk: 'North Germany Desk',
-    indicativeOfferLowEur: 920000,
-    indicativeOfferHighEur: 1050000,
-    internalNotes: 'New inbound lead — awaiting initial 48h advisor callback.',
-    activityLog: [
-      { at: '2026-12-06T13:45:00.000Z', actor: 'System', action: 'Inquiry submitted via web form (NL)' },
-    ],
-    submittedAt: '2026-12-06T13:45:00.000Z',
-    updatedAt: '2026-12-06T13:45:00.000Z',
-  },
-  {
-    id: 'seed-6',
-    referenceCode: 'HB-2026-1160',
-    locale: 'en',
-    propertyType: 'portfolio',
-    city: 'Frankfurt am Main',
-    postalCode: '60322',
-    unitsCount: '16-40',
-    estimatedAnnualRent: 'over_200k',
-    timeframe: '6_months',
-    ownerName: 'Dr. Sabine Keller',
-    email: 's.keller@example.de',
-    phone: '+49 172 9903120',
-    preferredContactTime: 'afternoon',
-    notes: 'Family trust considering off-market exit of 2 residential blocks (24 units total).',
-    status: 'received',
-    priority: 'high',
-    advisorDesk: 'Rhine-Main Acquisition Desk',
-    indicativeOfferLowEur: 5400000,
-    indicativeOfferHighEur: 6100000,
-    internalNotes: 'High-priority family office portfolio inquiry.',
-    activityLog: [
-      { at: '2026-12-06T15:10:00.000Z', actor: 'System', action: 'Inquiry submitted via AI Assistant (EN)' },
-    ],
-    submittedAt: '2026-12-06T15:10:00.000Z',
-    updatedAt: '2026-12-06T15:10:00.000Z',
-  },
-];
+interface InquiryRow {
+  id: string;
+  reference_code: string;
+  locale: 'nl' | 'en';
+  property_type: PropertyInquiry['propertyType'];
+  city: string;
+  postal_code: string | null;
+  units_count: PropertyInquiry['unitsCount'];
+  estimated_annual_rent: PropertyInquiry['estimatedAnnualRent'];
+  timeframe: PropertyInquiry['timeframe'];
+  owner_name: string;
+  email: string;
+  phone: string;
+  preferred_contact_time: PropertyInquiry['preferredContactTime'];
+  notes: string | null;
+  status: InquiryStatus;
+  priority: InquiryPriority;
+  advisor_desk: string;
+  indicative_offer_low_eur: string | number | null;
+  indicative_offer_high_eur: string | number | null;
+  internal_notes: string | null;
+  activity_log: InquiryActivityEntry[] | string;
+  submitted_at: Date | string;
+  updated_at: Date | string;
+}
 
 @Injectable()
 export class InquiriesService {
   private readonly logger = new Logger(InquiriesService.name);
-  private readonly storageFile: string;
-  private readonly store = new Map<string, PropertyInquiry>();
+  // Used exclusively by unit tests when DATABASE_URL is intentionally unset
+  private readonly memoryStore = new Map<string, PropertyInquiry>();
 
-  constructor() {
-    const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
-    this.storageFile = isServerless
-      ? path.join(os.tmpdir(), 'huurbaken-inquiries.json')
-      : path.join(process.cwd(), 'data', 'inquiries.json');
+  constructor(private readonly db: DatabaseService) {}
 
-    this.hydrate();
-  }
+  private mapRow(row: InquiryRow): PropertyInquiry {
+    const log =
+      typeof row.activity_log === 'string'
+        ? (JSON.parse(row.activity_log) as InquiryActivityEntry[])
+        : Array.isArray(row.activity_log)
+          ? row.activity_log
+          : [];
 
-  private hydrate() {
-    for (const item of SEED_INQUIRIES) {
-      this.store.set(item.referenceCode.toUpperCase(), {
-        ...item,
-        activityLog: [...item.activityLog],
-      });
-    }
-
-    try {
-      if (fs.existsSync(this.storageFile)) {
-        const raw = fs.readFileSync(this.storageFile, 'utf8');
-        const parsed = JSON.parse(raw) as PropertyInquiry[];
-        if (Array.isArray(parsed)) {
-          for (const item of parsed) {
-            if (item?.referenceCode) {
-              this.store.set(item.referenceCode.toUpperCase(), {
-                ...item,
-                priority: item.priority ?? 'normal',
-                activityLog: Array.isArray(item.activityLog) ? item.activityLog : [],
-                updatedAt: item.updatedAt ?? item.submittedAt,
-              });
-            }
-          }
-        }
-      }
-    } catch (err) {
-      this.logger.warn(`Unable to load local inquiry cache: ${(err as Error).message}`);
-    }
-  }
-
-  private persist() {
-    try {
-      const dir = path.dirname(this.storageFile);
-      if (!fs.existsSync(dir)) {
-        fs.mkdirSync(dir, { recursive: true });
-      }
-      fs.writeFileSync(
-        this.storageFile,
-        JSON.stringify(Array.from(this.store.values()), null, 2),
-        'utf8',
-      );
-    } catch (err) {
-      this.logger.warn(`Unable to persist inquiry cache: ${(err as Error).message}`);
-    }
+    return {
+      id: row.id,
+      referenceCode: row.reference_code,
+      locale: row.locale,
+      propertyType: row.property_type,
+      city: row.city,
+      postalCode: row.postal_code ?? undefined,
+      unitsCount: row.units_count,
+      estimatedAnnualRent: row.estimated_annual_rent,
+      timeframe: row.timeframe,
+      ownerName: row.owner_name,
+      email: row.email,
+      phone: row.phone,
+      preferredContactTime: row.preferred_contact_time,
+      notes: row.notes ?? undefined,
+      status: row.status,
+      priority: row.priority,
+      advisorDesk: row.advisor_desk,
+      indicativeOfferLowEur:
+        row.indicative_offer_low_eur !== null
+          ? Number(row.indicative_offer_low_eur)
+          : undefined,
+      indicativeOfferHighEur:
+        row.indicative_offer_high_eur !== null
+          ? Number(row.indicative_offer_high_eur)
+          : undefined,
+      internalNotes: row.internal_notes ?? undefined,
+      activityLog: log,
+      submittedAt: new Date(row.submitted_at).toISOString(),
+      updatedAt: new Date(row.updated_at).toISOString(),
+    };
   }
 
   private resolveAdvisorDesk(city: string): string {
@@ -275,14 +117,8 @@ export class InquiriesService {
 
   private generateReferenceCode(): string {
     const year = new Date().getFullYear();
-    for (let attempt = 0; attempt < 10; attempt++) {
-      const num = 2000 + (randomBytes(2).readUInt16BE(0) % 7999);
-      const code = `HB-${year}-${num}`;
-      if (!this.store.has(code)) {
-        return code;
-      }
-    }
-    return `HB-${year}-${Date.now().toString().slice(-4)}`;
+    const num = 1000 + (randomBytes(2).readUInt16BE(0) % 8999);
+    return `HB-${year}-${num}`;
   }
 
   private inferDefaultEstimate(rentRange: string): [number, number] {
@@ -300,7 +136,7 @@ export class InquiriesService {
     }
   }
 
-  create(dto: CreateInquiryDto) {
+  async create(dto: CreateInquiryDto) {
     if (dto.website && dto.website.trim().length > 0) {
       this.logger.warn('Honeypot field triggered — ignoring automated submission.');
       return {
@@ -316,12 +152,75 @@ export class InquiriesService {
       };
     }
 
-    const referenceCode = this.generateReferenceCode();
     const advisorDesk = this.resolveAdvisorDesk(dto.city);
     const submittedAt = new Date().toISOString();
     const rent = dto.estimatedAnnualRent || 'unknown';
     const [estLow, estHigh] = this.inferDefaultEstimate(rent);
+    const priority: InquiryPriority =
+      dto.unitsCount === '16-40' || dto.unitsCount === '40+' ? 'high' : 'normal';
+    const initialLog: InquiryActivityEntry[] = [
+      {
+        at: submittedAt,
+        actor: 'System',
+        action: `Inquiry submitted (${dto.locale.toUpperCase()})`,
+      },
+    ];
 
+    let referenceCode = this.generateReferenceCode();
+
+    if (this.db.isConfigured()) {
+      for (let attempt = 0; attempt < 5; attempt++) {
+        try {
+          const { rows } = await this.db.query<InquiryRow>(
+            `INSERT INTO public.huurbaken_inquiries (
+               reference_code, locale, property_type, city, postal_code, units_count,
+               estimated_annual_rent, timeframe, owner_name, email, phone,
+               preferred_contact_time, notes, status, priority, advisor_desk,
+               indicative_offer_low_eur, indicative_offer_high_eur, activity_log,
+               submitted_at, updated_at
+             ) VALUES (
+               $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,'received',$14,$15,$16,$17,$18::jsonb,$19,$19
+             )
+             RETURNING *`,
+            [
+              referenceCode,
+              dto.locale,
+              dto.propertyType,
+              dto.city,
+              dto.postalCode || null,
+              dto.unitsCount,
+              rent,
+              dto.timeframe || 'exploring',
+              dto.ownerName,
+              dto.email,
+              dto.phone,
+              dto.preferredContactTime || 'anytime',
+              dto.notes || null,
+              priority,
+              advisorDesk,
+              estLow,
+              estHigh,
+              JSON.stringify(initialLog),
+              submittedAt,
+            ],
+          );
+          const created = this.mapRow(rows[0]);
+          this.logger.log(
+            `Persisted inquiry ${created.referenceCode} (${created.propertyType}, ${created.city})`,
+          );
+          return this.buildCreateResponse(created, dto.locale);
+        } catch (err) {
+          const pgCode = (err as { code?: string }).code;
+          if (pgCode === '23505' && attempt < 4) {
+            referenceCode = this.generateReferenceCode();
+            continue;
+          }
+          throw err;
+        }
+      }
+    }
+
+    // Unit-test memory adapter when DATABASE_URL is unset
     const record: PropertyInquiry = {
       id: randomBytes(8).toString('hex'),
       referenceCode,
@@ -338,28 +237,19 @@ export class InquiriesService {
       preferredContactTime: dto.preferredContactTime || 'anytime',
       notes: dto.notes || undefined,
       status: 'received',
-      priority: dto.unitsCount === '16-40' || dto.unitsCount === '40+' ? 'high' : 'normal',
+      priority,
       advisorDesk,
       indicativeOfferLowEur: estLow,
       indicativeOfferHighEur: estHigh,
-      activityLog: [
-        {
-          at: submittedAt,
-          actor: 'System',
-          action: `Inquiry submitted (${dto.locale.toUpperCase()})`,
-        },
-      ],
+      activityLog: initialLog,
       submittedAt,
       updatedAt: submittedAt,
     };
+    this.memoryStore.set(referenceCode.toUpperCase(), record);
+    return this.buildCreateResponse(record, dto.locale);
+  }
 
-    this.store.set(referenceCode.toUpperCase(), record);
-    this.persist();
-
-    this.logger.log(
-      `New property inquiry ${referenceCode} (${record.propertyType}, ${record.city}, ${record.unitsCount} units) routed to ${advisorDesk}`,
-    );
-
+  private buildCreateResponse(record: PropertyInquiry, locale: 'nl' | 'en') {
     return {
       referenceCode: record.referenceCode,
       status: record.status,
@@ -367,19 +257,14 @@ export class InquiriesService {
       estimatedResponseHours: 48,
       submittedAt: record.submittedAt,
       message:
-        dto.locale === 'nl'
-          ? `Uw aanvraag (${record.referenceCode}) is ontvangen. Een aankoopadviseur van onze ${advisorDesk} neemt binnen 48 uur persoonlijk contact met u op.`
-          : `Your inquiry (${record.referenceCode}) has been received. An acquisition specialist from our ${advisorDesk} will contact you personally within 48 hours.`,
+        locale === 'nl'
+          ? `Uw aanvraag (${record.referenceCode}) is ontvangen. Een aankoopadviseur van onze ${record.advisorDesk} neemt binnen 48 uur persoonlijk contact met u op.`
+          : `Your inquiry (${record.referenceCode}) has been received. An acquisition specialist from our ${record.advisorDesk} will contact you personally within 48 hours.`,
     };
   }
 
-  findByReferenceCode(referenceCode: string): InquiryPublicStatus {
-    const normalized = referenceCode.trim().toUpperCase();
-    const record = this.store.get(normalized);
-    if (!record) {
-      throw new NotFoundException(`No inquiry found for reference ${normalized}`);
-    }
-
+  async findByReferenceCode(referenceCode: string): Promise<InquiryPublicStatus> {
+    const record = await this.findFullByReferenceCode(referenceCode);
     return {
       referenceCode: record.referenceCode,
       status: record.status,
@@ -392,39 +277,85 @@ export class InquiriesService {
     };
   }
 
-  findFullByReferenceCode(referenceCode: string): PropertyInquiry {
+  async findFullByReferenceCode(referenceCode: string): Promise<PropertyInquiry> {
     const normalized = referenceCode.trim().toUpperCase();
-    const record = this.store.get(normalized);
+
+    if (this.db.isConfigured()) {
+      const { rows } = await this.db.query<InquiryRow>(
+        'SELECT * FROM public.huurbaken_inquiries WHERE upper(reference_code) = $1 LIMIT 1',
+        [normalized],
+      );
+      if (rows.length === 0) {
+        throw new NotFoundException(`No inquiry found for reference ${normalized}`);
+      }
+      return this.mapRow(rows[0]);
+    }
+
+    const record = this.memoryStore.get(normalized);
     if (!record) {
       throw new NotFoundException(`No inquiry found for reference ${normalized}`);
     }
     return record;
   }
 
-  findAll(filters?: {
+  async findAll(filters?: {
     q?: string;
     status?: string;
     propertyType?: string;
     desk?: string;
-  }): PropertyInquiry[] {
+  }): Promise<PropertyInquiry[]> {
+    let items: PropertyInquiry[];
+
+    if (this.db.isConfigured()) {
+      const conditions: string[] = [];
+      const values: unknown[] = [];
+
+      if (filters?.status && filters.status !== 'all') {
+        values.push(filters.status);
+        conditions.push(`status = $${values.length}`);
+      }
+      if (filters?.propertyType && filters.propertyType !== 'all') {
+        values.push(filters.propertyType);
+        conditions.push(`property_type = $${values.length}`);
+      }
+      if (filters?.desk && filters.desk !== 'all') {
+        values.push(filters.desk);
+        conditions.push(`advisor_desk = $${values.length}`);
+      }
+      if (filters?.q && filters.q.trim().length > 0) {
+        values.push(`%${filters.q.trim()}%`);
+        const idx = values.length;
+        conditions.push(
+          `(reference_code ILIKE $${idx} OR owner_name ILIKE $${idx} OR email ILIKE $${idx} OR city ILIKE $${idx} OR advisor_desk ILIKE $${idx})`,
+        );
+      }
+
+      const whereClause =
+        conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+      const { rows } = await this.db.query<InquiryRow>(
+        `SELECT * FROM public.huurbaken_inquiries ${whereClause} ORDER BY submitted_at DESC`,
+        values,
+      );
+      return rows.map((r) => this.mapRow(r));
+    }
+
+    items = Array.from(this.memoryStore.values());
     const q = filters?.q?.trim().toLowerCase() || '';
-    return Array.from(this.store.values())
+    return items
       .filter((item) => {
-        if (filters?.status && filters.status !== 'all' && item.status !== filters.status) {
+        if (filters?.status && filters.status !== 'all' && item.status !== filters.status)
           return false;
-        }
         if (
           filters?.propertyType &&
           filters.propertyType !== 'all' &&
           item.propertyType !== filters.propertyType
-        ) {
+        )
           return false;
-        }
-        if (filters?.desk && filters.desk !== 'all' && item.advisorDesk !== filters.desk) {
+        if (filters?.desk && filters.desk !== 'all' && item.advisorDesk !== filters.desk)
           return false;
-        }
         if (q) {
-          const hay = `${item.referenceCode} ${item.ownerName} ${item.email} ${item.city} ${item.postalCode ?? ''} ${item.advisorDesk} ${item.notes ?? ''}`.toLowerCase();
+          const hay =
+            `${item.referenceCode} ${item.ownerName} ${item.email} ${item.city} ${item.advisorDesk}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -432,17 +363,12 @@ export class InquiriesService {
       .sort((a, b) => new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime());
   }
 
-  updateAdmin(
+  async updateAdmin(
     referenceCode: string,
     patch: UpdateInquiryAdminInput,
-    actor = 'Admin Desk',
-  ): PropertyInquiry {
-    const key = referenceCode.trim().toUpperCase();
-    const existing = this.store.get(key);
-    if (!existing) {
-      throw new NotFoundException(`No inquiry found for reference ${key}`);
-    }
-
+    actor = 'Acquisition Desk',
+  ): Promise<PropertyInquiry> {
+    const existing = await this.findFullByReferenceCode(referenceCode);
     const now = new Date().toISOString();
     const changes: string[] = [];
 
@@ -463,51 +389,98 @@ export class InquiriesService {
     ) {
       const low = patch.indicativeOfferLowEur ?? existing.indicativeOfferLowEur ?? 0;
       const high = patch.indicativeOfferHighEur ?? existing.indicativeOfferHighEur ?? 0;
-      changes.push(`Indicative range updated: €${low.toLocaleString('en-US')} – €${high.toLocaleString('en-US')}`);
+      changes.push(
+        `Indicative range updated: €${low.toLocaleString('en-US')} – €${high.toLocaleString('en-US')}`,
+      );
     }
     if (patch.internalNotes !== undefined && patch.internalNotes !== existing.internalNotes) {
       changes.push('Updated internal underwriting notes');
     }
 
+    const nextLog =
+      changes.length > 0
+        ? [{ at: now, actor, action: changes.join(' · ') }, ...existing.activityLog]
+        : existing.activityLog;
+
+    const nextStatus = patch.status ?? existing.status;
+    const nextPriority = patch.priority ?? existing.priority;
+    const nextDesk = patch.advisorDesk ?? existing.advisorDesk;
+    const nextLow =
+      patch.indicativeOfferLowEur !== undefined
+        ? patch.indicativeOfferLowEur
+        : existing.indicativeOfferLowEur;
+    const nextHigh =
+      patch.indicativeOfferHighEur !== undefined
+        ? patch.indicativeOfferHighEur
+        : existing.indicativeOfferHighEur;
+    const nextNotes =
+      patch.internalNotes !== undefined ? patch.internalNotes : existing.internalNotes;
+
+    if (this.db.isConfigured()) {
+      const { rows } = await this.db.query<InquiryRow>(
+        `UPDATE public.huurbaken_inquiries
+         SET status = $2,
+             priority = $3,
+             advisor_desk = $4,
+             indicative_offer_low_eur = $5,
+             indicative_offer_high_eur = $6,
+             internal_notes = $7,
+             activity_log = $8::jsonb,
+             updated_at = $9
+         WHERE reference_code = $1
+         RETURNING *`,
+        [
+          existing.referenceCode,
+          nextStatus,
+          nextPriority,
+          nextDesk,
+          nextLow ?? null,
+          nextHigh ?? null,
+          nextNotes ?? null,
+          JSON.stringify(nextLog),
+          now,
+        ],
+      );
+      return this.mapRow(rows[0]);
+    }
+
     const updated: PropertyInquiry = {
       ...existing,
-      status: patch.status ?? existing.status,
-      priority: patch.priority ?? existing.priority,
-      advisorDesk: patch.advisorDesk ?? existing.advisorDesk,
-      indicativeOfferLowEur:
-        patch.indicativeOfferLowEur !== undefined
-          ? patch.indicativeOfferLowEur
-          : existing.indicativeOfferLowEur,
-      indicativeOfferHighEur:
-        patch.indicativeOfferHighEur !== undefined
-          ? patch.indicativeOfferHighEur
-          : existing.indicativeOfferHighEur,
-      internalNotes:
-        patch.internalNotes !== undefined ? patch.internalNotes : existing.internalNotes,
+      status: nextStatus,
+      priority: nextPriority,
+      advisorDesk: nextDesk,
+      indicativeOfferLowEur: nextLow,
+      indicativeOfferHighEur: nextHigh,
+      internalNotes: nextNotes,
+      activityLog: nextLog,
       updatedAt: now,
-      activityLog:
-        changes.length > 0
-          ? [{ at: now, actor, action: changes.join(' · ') }, ...existing.activityLog]
-          : existing.activityLog,
     };
-
-    this.store.set(key, updated);
-    this.persist();
+    this.memoryStore.set(existing.referenceCode.toUpperCase(), updated);
     return updated;
   }
 
-  remove(referenceCode: string): { deleted: boolean; referenceCode: string } {
+  async remove(referenceCode: string): Promise<{ deleted: boolean; referenceCode: string }> {
     const key = referenceCode.trim().toUpperCase();
-    if (!this.store.has(key)) {
+    if (this.db.isConfigured()) {
+      const result = await this.db.query(
+        'DELETE FROM public.huurbaken_inquiries WHERE upper(reference_code) = $1',
+        [key],
+      );
+      if (!result.rowCount) {
+        throw new NotFoundException(`No inquiry found for reference ${key}`);
+      }
+      return { deleted: true, referenceCode: key };
+    }
+
+    if (!this.memoryStore.has(key)) {
       throw new NotFoundException(`No inquiry found for reference ${key}`);
     }
-    this.store.delete(key);
-    this.persist();
+    this.memoryStore.delete(key);
     return { deleted: true, referenceCode: key };
   }
 
-  getAnalytics() {
-    const all = Array.from(this.store.values());
+  async getAnalytics() {
+    const all = await this.findAll();
     const active = all.filter((i) => i.status !== 'archived');
 
     const byStatus: Record<InquiryStatus, number> = {
@@ -569,12 +542,14 @@ export class InquiriesService {
     };
   }
 
-  exportCsv(filters?: { q?: string; status?: string; propertyType?: string; desk?: string }): string {
-    const rows = this.findAll(filters);
-    const escape = (val: unknown) => {
-      const s = String(val ?? '').replace(/"/g, '""');
-      return `"${s}"`;
-    };
+  async exportCsv(filters?: {
+    q?: string;
+    status?: string;
+    propertyType?: string;
+    desk?: string;
+  }): Promise<string> {
+    const rows = await this.findAll(filters);
+    const escape = (val: unknown) => `"${String(val ?? '').replace(/"/g, '""')}"`;
     const headers = [
       'Reference',
       'Status',
@@ -591,7 +566,7 @@ export class InquiriesService {
       'Offer High (EUR)',
       'Submitted At',
     ];
-    const lines = [
+    return [
       headers.map(escape).join(','),
       ...rows.map((r) =>
         [
@@ -613,16 +588,24 @@ export class InquiriesService {
           .map(escape)
           .join(','),
       ),
-    ];
-    return lines.join('\r\n');
+    ].join('\r\n');
   }
 
-  getSummaryStats() {
+  async getSummaryStats() {
+    if (this.db.isConfigured()) {
+      const { rows } = await this.db.query<{ total: string }>(
+        'SELECT count(*)::text AS total FROM public.huurbaken_inquiries',
+      );
+      return {
+        totalInquiriesProcessed: Number(rows[0]?.total ?? 0),
+        averageResponseHours: 48,
+        brokerCommissionPercent: 0,
+      };
+    }
     return {
-      totalInquiriesProcessed: this.store.size,
+      totalInquiriesProcessed: this.memoryStore.size,
       averageResponseHours: 48,
       brokerCommissionPercent: 0,
-      sampleReferenceCodes: SEED_INQUIRIES.slice(0, 2).map((i) => i.referenceCode),
     };
   }
 }

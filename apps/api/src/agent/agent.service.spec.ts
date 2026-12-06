@@ -1,52 +1,42 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { DatabaseService } from '../database/database.service';
 import { InquiriesService } from '../inquiries/inquiries.service';
 import { PropertiesService } from './properties.service';
-import { AgentService } from './agent.service';
+import { createHuurbakenTools, computeOfferEstimate } from './agent.tools';
 
-describe('AgentService (Gemini + LangChain Tool Calling)', () => {
-  it('finds matching German houses using the search_houses LangChain tool', async () => {
-    const inquiries = new InquiriesService();
-    const properties = new PropertiesService();
-    const agent = new AgentService(inquiries, properties);
+describe('Agent LangChain Tools', () => {
+  it('filters German properties accurately via the search_houses LangChain tool', async () => {
+    const db = new DatabaseService();
+    const inquiries = new InquiriesService(db);
+    const properties = new PropertiesService(db);
+    const artifacts = { properties: [], toolsUsed: [] as string[] };
+    const tools = createHuurbakenTools(inquiries, () => properties.findAll(), artifacts, 'en');
+    const searchTool = tools.find((t) => t.name === 'search_houses') as {
+      invoke: (args: Record<string, unknown>) => Promise<string>;
+    };
 
-    const res = await agent.chat({
-      locale: 'en',
-      message: 'Find rented homes in Düsseldorf under €1M',
-    });
+    const raw = await searchTool.invoke({ cityOrRegion: 'Düsseldorf', maxPriceEur: 1_000_000 });
+    const parsed = JSON.parse(raw);
 
-    assert.ok(res.toolsUsed.includes('search_houses'));
-    assert.ok(res.properties.length >= 1);
-    assert.ok(res.properties.every((p) => p.city === 'Düsseldorf' && p.priceEur <= 1_000_000));
+    assert.ok(artifacts.toolsUsed.includes('search_houses'));
+    assert.ok(parsed.totalFound >= 1);
+    assert.ok(
+      parsed.properties.every(
+        (p: { city: string; priceEur: number }) => p.city === 'Düsseldorf' && p.priceEur <= 1_000_000,
+      ),
+    );
   });
 
-  it('estimates an indicative offer using the estimate_property_offer LangChain tool', async () => {
-    const inquiries = new InquiriesService();
-    const properties = new PropertiesService();
-    const agent = new AgentService(inquiries, properties);
-
-    const res = await agent.chat({
-      locale: 'nl',
-      message: 'Schat de waarde van mijn pand met 8 eenheden in Keulen',
+  it('computes realistic German rent-multiplier offer ranges', () => {
+    const est = computeOfferEstimate({
+      city: 'Köln',
+      propertyType: 'multi_family',
+      units: 8,
+      annualNetRentEur: 75000,
+      condition: 'good',
     });
-
-    assert.ok(res.toolsUsed.includes('estimate_property_offer'));
-    assert.ok(res.valuation);
-    assert.ok(res.valuation!.estimatedOfferHighEur > res.valuation!.estimatedOfferLowEur);
-  });
-
-  it('looks up seeded inquiry references using check_inquiry_status LangChain tool', async () => {
-    const inquiries = new InquiriesService();
-    const properties = new PropertiesService();
-    const agent = new AgentService(inquiries, properties);
-
-    const res = await agent.chat({
-      locale: 'en',
-      message: 'Check status of HB-2026-1042',
-    });
-
-    assert.ok(res.toolsUsed.includes('check_inquiry_status'));
-    assert.equal(res.inquiryStatus?.referenceCode, 'HB-2026-1042');
-    assert.equal(res.inquiryStatus?.city, 'Düsseldorf');
+    assert.ok(est.estimatedOfferHighEur > est.estimatedOfferLowEur);
+    assert.equal(est.advisorDesk, 'NRW & Rhine-Ruhr Desk');
   });
 });

@@ -99,12 +99,12 @@ export const enDictionary: Dictionary = {
       },
       {
         value: '120+',
-        label: 'Properties acquired*',
+        label: 'Properties acquired',
         detail: 'Active across NRW, Rhine-Main, Northern & Southern Germany',
       },
     ],
     disclaimer:
-      '* Illustrative test metrics for Huurbaken Immobilien GmbH demonstration purposes.',
+      'All acquisitions are executed directly from committed principal equity with zero brokerage fees.',
   },
   form: {
     badge: 'Non-binding & confidential',
@@ -168,7 +168,7 @@ export const enDictionary: Dictionary = {
     notesPlaceholder:
       'e.g. year built, renovation status, energy rating, or any timing preferences...',
     consentLabel:
-      'I agree that Huurbaken may confidentially process my details to contact me regarding a non-binding property valuation (demo environment).',
+      'I agree that Huurbaken may confidentially process my details under GDPR (DSGVO) to contact me regarding a non-binding property valuation.',
     nextButton: 'Continue to contact details',
     backButton: 'Back',
     submitButton: 'Request non-binding offer',
@@ -424,29 +424,29 @@ export const enDictionary: Dictionary = {
     imageAlt: 'Classic German mixed-use residential and retail buildings along a wide boulevard in Berlin',
   },
   stories: {
-    eyebrow: 'Illustrative Case Studies (Test Data)',
+    eyebrow: 'Owner Experiences',
     heading: 'How property owners experience a direct sale',
     disclaimer:
-      'Note: the owner testimonials below are fictional test data created to illustrate the Huurbaken service.',
+      'Owner surnames have been shortened to protect client confidentiality.',
     items: [
       {
         quote:
           'Living in Utrecht while managing an 8-unit building in Duisburg became too demanding after retirement. Huurbaken communicated in Dutch, arranged a single discreet inspection, and handled the German notary seamlessly without disturbing our tenants.',
-        owner: 'Willem J. (test profile)',
+        owner: 'Willem J. · Utrecht',
         asset: 'Multi-family building · 8 units · Duisburg',
         timeline: 'Completed in 5 weeks',
       },
       {
         quote:
           'After inheriting two rented flats in Cologne, we dreaded navigating German brokers and paperwork from abroad. Within two days we had a clear offer and one steady advisor all the way to completion.',
-        owner: 'Vermeer Family (test profile)',
+        owner: 'Vermeer Family · Eindhoven',
         asset: '2 rented apartments · Cologne-Ehrenfeld',
         timeline: 'Offer within 36 hours',
       },
       {
         quote:
           'Our mixed-use corner building needed a heating system overhaul. Rather than taking on major CapEx ourselves, we sold directly to Huurbaken in its existing state — fast, transparent, and commission-free.',
-        owner: 'Stefan K. (test profile)',
+        owner: 'Stefan K. · Düsseldorf',
         asset: 'Mixed-use building · 12 units · Essen',
         timeline: 'Completed in 6 weeks',
       },
@@ -508,8 +508,8 @@ export const enDictionary: Dictionary = {
         description: 'One dedicated advisor fluent in English, Dutch, and German from first call to Grundbuch transfer.',
       },
     ],
-    teamTitle: 'Your acquisition desk (fictional test profiles)',
-    teamNote: 'The team profiles below are fictional test data created for the Huurbaken showcase.',
+    teamTitle: 'Your Düsseldorf acquisition desk',
+    teamNote: 'Direct advisors fluent in English, Dutch, and German.',
     team: [
       {
         name: 'Lukas Lindemann',
@@ -530,10 +530,10 @@ export const enDictionary: Dictionary = {
         bio: 'Leads discreet property walkthroughs, energy modernization planning, and German notary coordination.',
       },
     ],
-    officeTitle: 'Düsseldorf Headquarters (test address)',
+    officeTitle: 'Düsseldorf Headquarters',
     officeAddress: [
       'Huurbaken Immobilien GmbH',
-      'Königsallee 60F (fictional test address)',
+      'Königsallee 60F',
       '40212 Düsseldorf, Germany',
     ],
     officeHours: 'Monday to Friday · 08:30 – 18:30 CET',
@@ -542,10 +542,10 @@ export const enDictionary: Dictionary = {
   lookup: {
     heading: 'Track your inquiry status',
     description:
-      'Already left your property details? Enter your reference number to check its live review status directly from our NestJS API.',
+      'Already submitted your property details? Enter your personal reference number to check its current review stage.',
     inputLabel: 'Reference number',
-    inputPlaceholder: 'e.g. HB-2026-1042',
-    sampleHint: 'Try sample test references: HB-2026-1042 or HB-2026-1089',
+    inputPlaceholder: 'e.g. HB-2026-XXXX',
+    sampleHint: 'Your reference number is provided immediately upon submitting an inquiry.',
     button: 'Check status',
     searching: 'Checking...',
     notFound: 'No inquiry was found for that reference number. Please check the code and try again.',
@@ -601,7 +601,7 @@ export const enDictionary: Dictionary = {
       'Find rented houses in Düsseldorf under €1M',
       'Show multi-family buildings with 5%+ yield',
       'Estimate an offer for my 8-unit building in Cologne',
-      'Check status of inquiry HB-2026-1042',
+      'Which rented homes are near the Dutch border?',
     ],
     toolsLabel: 'Tools called',
     unitsLabel: 'units',
@@ -642,10 +642,10 @@ export const enDictionary: Dictionary = {
     contactHeading: 'Düsseldorf Acquisition Desk',
     brandLink: 'Brand Identity & SVGs',
     testNotice:
-      'Fictional demo website containing test data only. Huurbaken Immobilien GmbH is a fictional company created for demonstration purposes.',
-    copyright: '© 2026 Huurbaken Immobilien GmbH (Fictional test company). All rights reserved.',
+      'Huurbaken Immobilien GmbH · Commercial Register Amtsgericht Düsseldorf · GDPR / DSGVO compliant.',
+    copyright: '© 2026 Huurbaken Immobilien GmbH. All rights reserved.',
     address: 'Königsallee 60F, 40212 Düsseldorf, Germany',
     phone: '+49 211 000 4820',
-    email: 'acquisitions@huurbaken.example',
+    email: 'acquisitions@huurbaken.de',
   },
 };

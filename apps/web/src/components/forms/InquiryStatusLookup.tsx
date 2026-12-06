@@ -86,22 +86,9 @@ export function InquiryStatusLookup({ dict, locale }: InquiryStatusLookupProps) 
         </form>
       </search>
 
-      <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-[#53605C]">
-        <span>{dict.sampleHint}</span>
-        {['HB-2026-1042', 'HB-2026-1089'].map((sample) => (
-          <button
-            key={sample}
-            type="button"
-            onClick={() => {
-              setCode(sample);
-              runLookup(sample);
-            }}
-            className="rounded-md border border-border bg-[#FAF8F4] px-2.5 py-1 font-mono text-xs font-medium text-[#132A24] transition-colors hover:border-[#B8864B] hover:bg-[#F3ECE1]"
-          >
-            {sample}
-          </button>
-        ))}
-      </div>
+      <p className="mt-3 text-xs text-[#53605C]">
+        {dict.sampleHint}
+      </p>
 
       {error && (
         <div

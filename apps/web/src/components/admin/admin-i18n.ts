@@ -28,16 +28,14 @@ export function getAdminCopy(locale: Locale) {
       : 'Deal pipeline, German property catalog & Gemini AI underwriting',
     loginTitle: nl ? 'Inloggen op Acquisitieportaal' : 'Sign in to Acquisition Portal',
     loginSubtitle: nl
-      ? 'Beveiligde toegang voor de aankoopdesk in Düsseldorf (testomgeving).'
-      : 'Protected access for the Düsseldorf acquisition desk (demo environment).',
+      ? 'Beveiligde toegang voor het aankoopteam van Huurbaken Immobilien GmbH.'
+      : 'Authorized access for the Huurbaken Immobilien GmbH acquisition desk.',
     emailLabel: nl ? 'E-mailadres' : 'Email address',
     passwordLabel: nl ? 'Wachtwoord' : 'Password',
     showPassword: nl ? 'Wachtwoord tonen' : 'Show password',
     hidePassword: nl ? 'Wachtwoord verbergen' : 'Hide password',
     signIn: nl ? 'Inloggen' : 'Sign in',
     signingIn: nl ? 'Verifiëren...' : 'Verifying...',
-    demoHintTitle: nl ? 'Demo-toegang (testgegevens)' : 'Demo credentials (test environment)',
-    fillDemo: nl ? 'Vul demo-gegevens in' : 'Fill demo credentials',
     signOut: nl ? 'Uitloggen' : 'Sign out',
     refresh: nl ? 'Vernieuwen' : 'Refresh',
     exportCsv: nl ? 'Exporteer CSV' : 'Export CSV',
@@ -89,7 +87,7 @@ export function getAdminCopy(locale: Locale) {
       generateBrief: nl ? 'Genereer AI Underwriting Memo' : 'Generate AI Underwriting Memo',
       generatingBrief: nl ? 'Gemini analyseert dossier...' : 'Gemini analyzing deal...',
       auditLog: nl ? 'Activiteitenlogboek' : 'Audit Activity Log',
-      deleteLead: nl ? 'Verwijder testaanvraag' : 'Delete test inquiry',
+      deleteLead: nl ? 'Aanvraag verwijderen' : 'Delete inquiry',
       confirmDelete: nl ? 'Bevestig verwijderen' : 'Confirm delete',
       cancel: nl ? 'Annuleren' : 'Cancel',
     },

@@ -18,7 +18,7 @@ A complete bilingual (**Dutch & English**) web application and lead-capture back
 
 - **Frontend (`apps/web`)**: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, **shadcn/ui** (`@base-ui/react`), Lucide icons
 - **Typography**: **Google Sans**, **Google Sans Text**, and **Google Sans Code** via Google Fonts
-- **Backend (`apps/api`)**: **NestJS 11**, Express 5, `class-validator` / `class-transformer` strict DTO validation, anti-spam honeypot protection, regional German advisor routing, live inquiry reference tracking, and a **Gemini AI (`gemini-4-hydrogen`) + LangChain (`@langchain/google-genai`, `@langchain/core/tools`) tool-calling property agent**
+- **Backend (`apps/api`)**: **NestJS 11**, Express 5, **PostgreSQL (`pg`)** with Supabase RLS schema (`apps/api/migrations/001_huurbaken_init.sql`), `helmet` security headers, IP rate-limiting, `scrypt` password hashing + HMAC-SHA256 stateless admin sessions, `class-validator` strict DTO validation, and a **Gemini 4 Hydrogen (`gemini-4-hydrogen`) + LangChain (`@langchain/google-genai`, `@langchain/core/tools`) tool-calling property agent**
 - **Hosting**: Vercel (HTTPS for both Next.js frontend and NestJS serverless API)
 
 ---
@@ -84,12 +84,12 @@ Base prefix: `/api/v1`
 - `POST /api/v1/agent/chat` — Gemini AI (`gemini-4-hydrogen`) + LangChain tool-calling agent (`search_houses`, `get_house_details`, `estimate_property_offer`, `create_owner_inquiry`, `check_inquiry_status`)
 - `GET /api/v1/agent/properties` — Filterable catalog of German rented homes & buildings (test data)
 - `GET /api/v1/agent/status` — AI agent engine, model, and bound tools status
-- `POST /api/v1/admin/login` — HMAC-SHA256 bearer token login (`admin@huurbaken.example` / `Huurbaken2026!`)
+- `POST /api/v1/admin/login` — Scrypt + HMAC-SHA256 bearer token login (configured via `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, `ADMIN_SECRET`)
 - `GET /api/v1/admin/analytics` — Executive KPIs, pipeline funnel, regional desk breakdown, catalog metrics, and live agent telemetry
 - `GET|PATCH|DELETE /api/v1/admin/inquiries` (+ `/export/csv` and `/:referenceCode/ai-brief`) — Full lead pipeline management & Gemini 4 Hydrogen underwriting memo generation
 - `GET|POST|PATCH|DELETE /api/v1/admin/properties` — Live German property catalog CRUD synced directly with the AI House Finder
 
-> **Enabling Live Gemini Reasoning**: Set `GEMINI_API_KEY` (and optionally `GEMINI_MODEL=gemini-4-hydrogen`) in `apps/api/.env` or Vercel Environment Variables on `huurbaken-api`. When no key is configured, the API automatically executes the same LangChain tools via a transparent local fallback router so the house-finder demo works out-of-the-box.
+> **Production Environment Variables (`apps/api`)**: Set `DATABASE_URL`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, `ADMIN_SECRET`, and `ALLOWED_ORIGINS` in Vercel Secrets / `.env`. SQL schema migration is located at `apps/api/migrations/001_huurbaken_init.sql`.
 
 ---
 

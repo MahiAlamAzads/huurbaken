@@ -263,7 +263,7 @@ export function AdminDashboard({ locale, assistantDict }: AdminDashboardProps) {
               {analytics?.agent && (
                 <Badge className="bg-white/12 font-mono text-xs text-[#E9D7BC] hover:bg-white/12 border-0">
                   <Sparkles className="mr-1 size-3 text-[#C99A5E]" aria-hidden="true" />
-                  {analytics.agent.model} · {analytics.agent.geminiConfigured ? 'Live' : 'Fallback'}
+                  {analytics.agent.model} · {analytics.agent.geminiConfigured ? 'Connected' : 'Offline'}
                 </Badge>
               )}
             </div>
