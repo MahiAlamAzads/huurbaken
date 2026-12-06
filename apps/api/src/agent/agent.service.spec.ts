@@ -1,12 +1,14 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { InquiriesService } from '../inquiries/inquiries.service';
+import { PropertiesService } from './properties.service';
 import { AgentService } from './agent.service';
 
 describe('AgentService (Gemini + LangChain Tool Calling)', () => {
   it('finds matching German houses using the search_houses LangChain tool', async () => {
     const inquiries = new InquiriesService();
-    const agent = new AgentService(inquiries);
+    const properties = new PropertiesService();
+    const agent = new AgentService(inquiries, properties);
 
     const res = await agent.chat({
       locale: 'en',
@@ -20,7 +22,8 @@ describe('AgentService (Gemini + LangChain Tool Calling)', () => {
 
   it('estimates an indicative offer using the estimate_property_offer LangChain tool', async () => {
     const inquiries = new InquiriesService();
-    const agent = new AgentService(inquiries);
+    const properties = new PropertiesService();
+    const agent = new AgentService(inquiries, properties);
 
     const res = await agent.chat({
       locale: 'nl',
@@ -34,7 +37,8 @@ describe('AgentService (Gemini + LangChain Tool Calling)', () => {
 
   it('looks up seeded inquiry references using check_inquiry_status LangChain tool', async () => {
     const inquiries = new InquiriesService();
-    const agent = new AgentService(inquiries);
+    const properties = new PropertiesService();
+    const agent = new AgentService(inquiries, properties);
 
     const res = await agent.chat({
       locale: 'en',

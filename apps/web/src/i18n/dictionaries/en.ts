@@ -553,6 +553,9 @@ export const enDictionary: Dictionary = {
       received: 'Received — queued for initial review',
       under_review: 'Under review by acquisition desk',
       indicative_offer_ready: 'Indicative offer ready to discuss',
+      inspection_scheduled: 'Discreet inspection scheduled',
+      notary_closing: 'In German notary completion',
+      archived: 'Archived',
     },
     fields: {
       reference: 'Reference',

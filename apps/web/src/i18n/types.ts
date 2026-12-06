@@ -197,7 +197,15 @@ export interface Dictionary {
     button: string;
     searching: string;
     notFound: string;
-    statusLabels: Record<'received' | 'under_review' | 'indicative_offer_ready', string>;
+    statusLabels: Record<
+      | 'received'
+      | 'under_review'
+      | 'indicative_offer_ready'
+      | 'inspection_scheduled'
+      | 'notary_closing'
+      | 'archived',
+      string
+    >;
     fields: {
       reference: string;
       status: string;

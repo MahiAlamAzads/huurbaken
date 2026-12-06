@@ -8,13 +8,14 @@ import {
   ToolMessage,
 } from '@langchain/core/messages';
 import { InquiriesService } from '../inquiries/inquiries.service';
+import type { PropertyInquiry } from '../inquiries/entities/inquiry.entity';
 import { ChatAgentDto } from './dto/chat-agent.dto';
 import {
   AgentToolArtifacts,
   createHuurbakenTools,
   filterCatalogProperties,
 } from './agent.tools';
-import { GERMAN_PROPERTIES_CATALOG } from './data/properties.catalog';
+import { PropertiesService } from './properties.service';
 
 const DEFAULT_GEMINI_MODEL = 'gemini-4-hydrogen';
 
@@ -51,7 +52,10 @@ export interface AgentChatResponse {
 export class AgentService {
   private readonly logger = new Logger(AgentService.name);
 
-  constructor(private readonly inquiriesService: InquiriesService) {}
+  constructor(
+    private readonly inquiriesService: InquiriesService,
+    private readonly propertiesService: PropertiesService,
+  ) {}
 
   private getApiKey(): string | undefined {
     const key = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
@@ -70,7 +74,7 @@ export class AgentService {
       model: this.getModelName(),
       geminiConfigured,
       engine: geminiConfigured ? 'gemini-langchain' : 'langchain-tools-fallback',
-      catalogSize: GERMAN_PROPERTIES_CATALOG.length,
+      catalogSize: this.propertiesService.findAll().length,
       tools: [
         'search_houses',
         'get_house_details',
@@ -78,6 +82,81 @@ export class AgentService {
         'create_owner_inquiry',
         'check_inquiry_status',
       ],
+    };
+  }
+
+  async generateUnderwritingBrief(
+    inquiry: PropertyInquiry,
+    locale: 'nl' | 'en',
+  ): Promise<{
+    brief: string;
+    engine: 'gemini-langchain' | 'template-fallback';
+    model: string;
+    generatedAt: string;
+  }> {
+    const apiKey = this.getApiKey();
+    const modelName = this.getModelName();
+    const generatedAt = new Date().toISOString();
+
+    if (apiKey) {
+      try {
+        const llm = new ChatGoogleGenerativeAI({
+          apiKey,
+          model: modelName,
+          temperature: 0.3,
+          maxRetries: 1,
+        });
+
+        const prompt =
+          locale === 'nl'
+            ? `Schrijf een beknopte, zakelijke acquisitie-underwritingmemo in het Nederlands voor het Huurbaken aankoopteam in Düsseldorf over deze eigenaar-aanvraag:
+- Referentie: ${inquiry.referenceCode}
+- Eigenaar: ${inquiry.ownerName} (${inquiry.locale.toUpperCase()})
+- Stad / PLZ: ${inquiry.city} ${inquiry.postalCode ?? ''}
+- Type: ${inquiry.propertyType}, Eenheden: ${inquiry.unitsCount}
+- Geschatte jaarhuur categorie: ${inquiry.estimatedAnnualRent}
+- Huidige richtwaarde: €${inquiry.indicativeOfferLowEur ?? 'n.t.b.'} – €${inquiry.indicativeOfferHighEur ?? 'n.t.b.'}
+- Tijdspad: ${inquiry.timeframe}
+- Toelichting eigenaar: ${inquiry.notes ?? 'Geen'}
+Geef 3 korte secties met bullets: (1) Acquisitie-oordeel & Duitse marktfactor, (2) 3 belangrijkste due-diligence vragen voor het eerste telefoongesprek, (3) Korte persoonlijke openingszin voor het terugbelgesprek.`
+            : `Write a crisp executive acquisition underwriting memo in English for the Huurbaken Düsseldorf acquisition desk regarding this property owner lead:
+- Reference: ${inquiry.referenceCode}
+- Owner: ${inquiry.ownerName} (${inquiry.locale.toUpperCase()})
+- City / PLZ: ${inquiry.city} ${inquiry.postalCode ?? ''}
+- Asset Type: ${inquiry.propertyType}, Units: ${inquiry.unitsCount}
+- Estimated annual rent tier: ${inquiry.estimatedAnnualRent}
+- Current indicative range: €${inquiry.indicativeOfferLowEur ?? 'TBD'} – €${inquiry.indicativeOfferHighEur ?? 'TBD'}
+- Horizon: ${inquiry.timeframe}
+- Owner notes: ${inquiry.notes ?? 'None'}
+Structure in 3 concise bulleted sections: (1) Deal Thesis & German Market Multiplier View, (2) Top 3 Due-Diligence Questions for First Call, (3) Recommended Personal Callback Opener.`;
+
+        const res = (await llm.invoke([new HumanMessage(prompt)])) as AIMessage;
+        const text = this.extractText(res.content);
+        if (text) {
+          return {
+            brief: text,
+            engine: 'gemini-langchain',
+            model: modelName,
+            generatedAt,
+          };
+        }
+      } catch (err) {
+        this.logger.warn(
+          `Underwriting brief generation failed (${(err as Error).message}); using fallback.`,
+        );
+      }
+    }
+
+    const fallback =
+      locale === 'nl'
+        ? `**Acquisitie-oordeel (${inquiry.referenceCode})**\n- Doelobject in **${inquiry.city}** (${inquiry.propertyType}, ${inquiry.unitsCount} eenheden) past binnen het directe aankoopprofiel van **${inquiry.advisorDesk}**.\n\n**Belangrijkste vragen voor eerste gesprek**\n- Actuele jaarlijkse netto kaltmiete en eventuele indexatie/huurachterstanden opvragen.\n- Technische status (dak, verwarming, energieklasse/GEG) en recente investeringen checken.\n- Gewenste overdrachtsdatum bij de Duitse notaris en discretiewensen bevestigen.\n\n**Aanbevolen openingszin**\n- “Goedendag ${inquiry.ownerName}, u spreekt met de aankoopdesk van Huurbaken naar aanleiding van uw aanvraag ${inquiry.referenceCode} voor uw object in ${inquiry.city}...”`
+        : `**Deal Thesis (${inquiry.referenceCode})**\n- Target asset in **${inquiry.city}** (${inquiry.propertyType}, ${inquiry.unitsCount} units) aligns directly with **${inquiry.advisorDesk}** principal acquisition criteria.\n\n**Top 3 Due-Diligence Questions**\n- Confirm current annual net cold rent (Jahreskaltmiete) and lease start dates.\n- Verify roof, heating system, and energy performance certificate (Energieausweis / GEG) status.\n- Align on preferred German notary closing timeline and tenant-discretion preferences.\n\n**Suggested Callback Opener**\n- “Hello ${inquiry.ownerName}, this is the Huurbaken acquisition desk calling regarding reference ${inquiry.referenceCode} for your rented property in ${inquiry.city}...”`;
+
+    return {
+      brief: fallback,
+      engine: 'template-fallback',
+      model: modelName,
+      generatedAt,
     };
   }
 
@@ -92,7 +171,7 @@ export class AgentService {
     const validTypes = ['apartment', 'single_family', 'multi_family', 'mixed_use'] as const;
     const propertyType = validTypes.find((t) => t === query.type);
 
-    const results = filterCatalogProperties({
+    const results = filterCatalogProperties(this.propertiesService.findAll(), {
       cityOrRegion: query.city,
       propertyType,
       maxPriceEur: query.maxPrice ? Number(query.maxPrice) : undefined,
@@ -172,7 +251,12 @@ export class AgentService {
       properties: [],
       toolsUsed: [],
     };
-    const tools = createHuurbakenTools(this.inquiriesService, artifacts, locale);
+    const tools = createHuurbakenTools(
+      this.inquiriesService,
+      () => this.propertiesService.findAll(),
+      artifacts,
+      locale,
+    );
 
     if (apiKey) {
       try {

@@ -51,6 +51,11 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
                   {dict.footer.brandLink}
                 </Link>
               </li>
+              <li>
+                <Link href={`/${locale}/admin`} className="transition-colors hover:text-white">
+                  {locale === 'nl' ? 'Admin Portaal' : 'Admin Portal'}
+                </Link>
+              </li>
             </ul>
           </nav>
 

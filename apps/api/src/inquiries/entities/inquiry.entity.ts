@@ -6,10 +6,25 @@ import {
   UnitRange,
 } from '../dto/create-inquiry.dto';
 
-export type InquiryStatus =
-  | 'received'
-  | 'under_review'
-  | 'indicative_offer_ready';
+export const INQUIRY_STATUSES = [
+  'received',
+  'under_review',
+  'indicative_offer_ready',
+  'inspection_scheduled',
+  'notary_closing',
+  'archived',
+] as const;
+
+export type InquiryStatus = (typeof INQUIRY_STATUSES)[number];
+
+export const INQUIRY_PRIORITIES = ['high', 'normal', 'low'] as const;
+export type InquiryPriority = (typeof INQUIRY_PRIORITIES)[number];
+
+export interface InquiryActivityEntry {
+  at: string;
+  actor: string;
+  action: string;
+}
 
 export interface PropertyInquiry {
   id: string;
@@ -27,8 +42,14 @@ export interface PropertyInquiry {
   preferredContactTime: ContactTime;
   notes?: string;
   status: InquiryStatus;
+  priority: InquiryPriority;
   advisorDesk: string;
+  indicativeOfferLowEur?: number;
+  indicativeOfferHighEur?: number;
+  internalNotes?: string;
+  activityLog: InquiryActivityEntry[];
   submittedAt: string;
+  updatedAt: string;
 }
 
 export interface InquiryPublicStatus {

@@ -553,6 +553,9 @@ export const nlDictionary: Dictionary = {
       received: 'Ontvangen — wacht op eerste analyse',
       under_review: 'In beoordeling door aankoopdesk',
       indicative_offer_ready: 'Indicatief bod gereed voor bespreking',
+      inspection_scheduled: 'Discrete bezichtiging ingepland',
+      notary_closing: 'In afwikkeling bij Duitse notaris',
+      archived: 'Gearchiveerd',
     },
     fields: {
       reference: 'Referentie',

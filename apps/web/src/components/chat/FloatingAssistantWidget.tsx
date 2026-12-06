@@ -20,8 +20,8 @@ export function FloatingAssistantWidget({
   const pathname = usePathname() || '';
   const [open, setOpen] = useState(false);
 
-  // Hide floating widget on the dedicated full-page assistant route
-  if (pathname.endsWith('/assistant')) {
+  // Hide floating widget on the dedicated full-page assistant or admin routes
+  if (pathname.endsWith('/assistant') || pathname.includes('/admin')) {
     return null;
   }
 

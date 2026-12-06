@@ -56,22 +56,25 @@ function normalizeCityToken(value: string): string {
     .trim();
 }
 
-export function filterCatalogProperties(params: {
-  cityOrRegion?: string;
-  propertyType?: 'apartment' | 'single_family' | 'multi_family' | 'mixed_use';
-  minPriceEur?: number;
-  maxPriceEur?: number;
-  minUnits?: number;
-  maxUnits?: number;
-  minYieldPercent?: number;
-  keyword?: string;
-}): CatalogProperty[] {
+export function filterCatalogProperties(
+  catalog: CatalogProperty[],
+  params: {
+    cityOrRegion?: string;
+    propertyType?: 'apartment' | 'single_family' | 'multi_family' | 'mixed_use';
+    minPriceEur?: number;
+    maxPriceEur?: number;
+    minUnits?: number;
+    maxUnits?: number;
+    minYieldPercent?: number;
+    keyword?: string;
+  },
+): CatalogProperty[] {
   const cityToken = params.cityOrRegion
     ? normalizeCityToken(params.cityOrRegion)
     : '';
   const keywordToken = params.keyword ? normalizeCityToken(params.keyword) : '';
 
-  return GERMAN_PROPERTIES_CATALOG.filter((prop) => {
+  return catalog.filter((prop) => {
     if (params.propertyType && prop.propertyType !== params.propertyType) {
       return false;
     }
@@ -184,13 +187,14 @@ export function computeOfferEstimate(params: {
 
 export function createHuurbakenTools(
   inquiriesService: InquiriesService,
+  getCatalog: () => CatalogProperty[],
   artifacts: AgentToolArtifacts,
   locale: 'nl' | 'en',
 ) {
   const searchHousesTool = tool(
     async (input) => {
       artifacts.toolsUsed.push('search_houses');
-      const matches = filterCatalogProperties(input);
+      const matches = filterCatalogProperties(getCatalog(), input);
       const topMatches = matches.slice(0, 6);
       const existingIds = new Set(artifacts.properties.map((p) => p.id));
       for (const prop of topMatches) {
@@ -245,7 +249,7 @@ export function createHuurbakenTools(
   const getHouseDetailsTool = tool(
     async ({ propertyId }) => {
       artifacts.toolsUsed.push('get_house_details');
-      const found = GERMAN_PROPERTIES_CATALOG.find(
+      const found = getCatalog().find(
         (p) => p.id.toUpperCase() === propertyId.trim().toUpperCase(),
       );
       if (!found) {

@@ -69,6 +69,7 @@ Every page is available in both Dutch (`/nl/...`) and English (`/en/...`) with a
 - `/nl/about` & `/en/about` — Company story, Düsseldorf headquarters, leadership desk profiles
 - `/nl/contact` & `/en/contact` — Full property valuation form + live NestJS inquiry status lookup
 - `/nl/brand` & `/en/brand` — Visual brand identity, color codes, Google Sans specimen, and downloadable SVGs
+- `/nl/admin` & `/en/admin` — **Advanced Acquisition Admin Portal** (HMAC-authenticated dashboard with analytics, funnel visualization, Table + Kanban lead pipeline, slide-over deal underwriting drawer, live Gemini 4 Hydrogen AI underwriting briefs, CSV export, and live AI property catalog CRUD)
 
 ---
 
@@ -83,6 +84,10 @@ Base prefix: `/api/v1`
 - `POST /api/v1/agent/chat` — Gemini AI (`gemini-4-hydrogen`) + LangChain tool-calling agent (`search_houses`, `get_house_details`, `estimate_property_offer`, `create_owner_inquiry`, `check_inquiry_status`)
 - `GET /api/v1/agent/properties` — Filterable catalog of German rented homes & buildings (test data)
 - `GET /api/v1/agent/status` — AI agent engine, model, and bound tools status
+- `POST /api/v1/admin/login` — HMAC-SHA256 bearer token login (`admin@huurbaken.example` / `Huurbaken2026!`)
+- `GET /api/v1/admin/analytics` — Executive KPIs, pipeline funnel, regional desk breakdown, catalog metrics, and live agent telemetry
+- `GET|PATCH|DELETE /api/v1/admin/inquiries` (+ `/export/csv` and `/:referenceCode/ai-brief`) — Full lead pipeline management & Gemini 4 Hydrogen underwriting memo generation
+- `GET|POST|PATCH|DELETE /api/v1/admin/properties` — Live German property catalog CRUD synced directly with the AI House Finder
 
 > **Enabling Live Gemini Reasoning**: Set `GEMINI_API_KEY` (and optionally `GEMINI_MODEL=gemini-4-hydrogen`) in `apps/api/.env` or Vercel Environment Variables on `huurbaken-api`. When no key is configured, the API automatically executes the same LangChain tools via a transparent local fallback router so the house-finder demo works out-of-the-box.
 
