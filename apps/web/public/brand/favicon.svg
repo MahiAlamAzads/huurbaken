@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <title>Huurbaken Favicon</title>
+  <rect width="64" height="64" rx="14" fill="#132A24"/>
+  <path d="M13 50V27.2L32 11.5L51 27.2V50H41.5V31.4L32 23.6L22.5 31.4V50H13Z" fill="#FAF8F4"/>
+  <path d="M32 28.2L36.5 33L32 37.8L27.5 33L32 28.2Z" fill="#C99A5E"/>
+  <rect x="28.5" y="40.5" width="7" height="9.5" rx="1" fill="#C99A5E"/>
+</svg>
